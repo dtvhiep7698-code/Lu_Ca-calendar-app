@@ -1,0 +1,30 @@
+import { Stack } from "expo-router";
+import { useEffect } from "react";
+import { AppState } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { t } from "../i18n";
+import { COLORS } from "../lib/colors";
+import { syncReminders } from "../lib/notifications";
+
+export const unstable_settings = { initialRouteName: "(tabs)" };
+
+export default function RootLayout() {
+  useEffect(() => {
+    void syncReminders();
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") void syncReminders();
+    });
+    return () => subscription.remove();
+  }, []);
+  return (
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerStyle: { backgroundColor: COLORS.bar }, headerTintColor: COLORS.ink }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("tabs.calendar") }} />
+        <Stack.Screen name="event/[id]" options={{ title: t("event.edit") }} />
+        <Stack.Screen name="holidays" options={{ title: t("holidays.title") }} />
+        <Stack.Screen name="convert" options={{ title: t("convert.title") }} />
+      </Stack>
+    </>
+  );
+}

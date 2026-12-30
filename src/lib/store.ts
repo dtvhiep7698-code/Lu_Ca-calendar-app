@@ -1,0 +1,51 @@
+import { openDatabaseSync } from "expo-sqlite";
+import type { LunarEvent } from "./events";
+
+const database = openDatabaseSync("luca.db");
+database.execSync(`
+  PRAGMA journal_mode = WAL;
+  CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS day_notes (date TEXT PRIMARY KEY NOT NULL, note TEXT NOT NULL);
+  CREATE TABLE IF NOT EXISTS disabled_holidays (id TEXT PRIMARY KEY NOT NULL);
+`);
+
+export function listEvents(): LunarEvent[] {
+  return database.getAllSync<{ data: string }>("SELECT data FROM events").map(({ data }) => JSON.parse(data));
+}
+
+export function getEvent(id: string): LunarEvent | null {
+  const row = database.getFirstSync<{ data: string }>("SELECT data FROM events WHERE id = ?", id);
+  return row && JSON.parse(row.data);
+}
+
+export function saveEvent(event: Omit<LunarEvent, "id" | "updatedAt">, existingId: string | null): void {
+  const id = existingId ?? database.getFirstSync<{ id: string }>("SELECT lower(hex(randomblob(16))) AS id")?.id;
+  if (!id) throw new Error("Could not create an event id");
+  const data: LunarEvent = { ...event, id, updatedAt: new Date().toISOString() };
+  database.runSync("INSERT OR REPLACE INTO events (id, data) VALUES (?, ?)", id, JSON.stringify(data));
+}
+
+export function deleteEvent(id: string): void {
+  database.runSync("DELETE FROM events WHERE id = ?", id);
+}
+
+export function listDisabledHolidays(): string[] {
+  return database.getAllSync<{ id: string }>("SELECT id FROM disabled_holidays").map(({ id }) => id);
+}
+
+export function setHolidayEnabled(id: string, isEnabled: boolean): void {
+  database.runSync(isEnabled ? "DELETE FROM disabled_holidays WHERE id = ?" : "INSERT OR IGNORE INTO disabled_holidays (id) VALUES (?)", id);
+}
+
+export function listNotes(): Record<string, string> {
+  return Object.fromEntries(database.getAllSync<{ date: string; note: string }>("SELECT date, note FROM day_notes").map(({ date, note }) => [date, note]));
+}
+
+export function getNote(date: string): string {
+  return database.getFirstSync<{ note: string }>("SELECT note FROM day_notes WHERE date = ?", date)?.note ?? "";
+}
+
+export function saveNote(date: string, note: string): void {
+  if (note.trim() === "") database.runSync("DELETE FROM day_notes WHERE date = ?", date);
+  else database.runSync("INSERT OR REPLACE INTO day_notes (date, note) VALUES (?, ?)", date, note);
+}
