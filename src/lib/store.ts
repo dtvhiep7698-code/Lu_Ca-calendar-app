@@ -27,6 +27,12 @@ export function saveEvent(event: Omit<LunarEvent, "id" | "updatedAt">, existingI
   database.runSync("INSERT OR REPLACE INTO events (id, data) VALUES (?, ?)", id, JSON.stringify(data));
 }
 
+export function importEvents(events: LunarEvent[]): void {
+  database.withTransactionSync(() => {
+    for (const event of events) database.runSync("INSERT OR REPLACE INTO events (id, data) VALUES (?, ?)", event.id, JSON.stringify(event));
+  });
+}
+
 export function deleteEvent(id: string): void {
   database.runSync("DELETE FROM events WHERE id = ?", id);
 }
