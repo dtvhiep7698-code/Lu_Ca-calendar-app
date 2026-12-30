@@ -22,12 +22,16 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.USE_EXACT_ALARM"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_FINE_LOCATION"
       ]
     },
     "plugins": [
       "expo-router",
       "expo-font",
       "expo-sqlite",
+      "expo-location",
       [
         "expo-notifications",
         {

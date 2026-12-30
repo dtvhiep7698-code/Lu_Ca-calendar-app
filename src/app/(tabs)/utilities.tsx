@@ -88,6 +88,7 @@ export default function UtilitiesScreen() {
           <Button primary label={t("links.prayers")} onPress={() => openPage(appConfig.expo.extra.prayersUrl)} />
         </View>
       </View>
+      <Button label={t("convert.title")} onPress={() => router.push("/convert")} />
       <Text style={styles.linkNote}>{t("links.note")}</Text>
       <Text accessibilityRole="header" style={styles.heading}>{t("countdown.title")}</Text>
       {upcoming(today).map(({ id, title, date, days }) => (

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { solarToLunar } from "../../lunar.ts";
-import { addDays, daysBetween, HOLIDAYS, lunarDateOptions, nextHoliday, nextOccurrences } from "./events.ts";
+import { addDays, daysBetween, eventTitles, HOLIDAYS, lunarDateOptions, nextHoliday, nextOccurrences } from "./events.ts";
 import type { LunarEvent } from "./events.ts";
 import { emptyForm, formFromEvent, formOptions, mourningPeriodEnd, readForm } from "./eventForm.ts";
 import type { EventForm } from "./eventForm.ts";
@@ -117,4 +117,13 @@ test("reopens a saved event without changing it", () => {
   assert.equal(formOptions(forms[1]).length, 2);
   const ambiguous = save(fill({ solar: text(30, 4, 1975), optionIndex: 1, afterElevenPm: true }));
   assert.deepEqual(save(formFromEvent(ambiguous)), ambiguous);
+});
+
+test("lists event titles by day within a range", () => {
+  const source = (title: string, event: LunarEvent) => ({ title, nextDates: nextOccurrences.bind(null, event) });
+  const mourning = save(fill({ kind: "custom", recurrence: "daily", start: text(30, 12, 2026), end: text(1, 1, 2027) }));
+  const monthly = save(fill({ kind: "custom", recurrence: "monthly", lunar: { day: "23", month: "" } }));
+  const sources = [source("a", yearly(23, 11)), source("b", mourning), source("c", monthly), source("d", yearly(1, 5))];
+  assert.deepEqual(eventTitles(sources, solar(1, 12, 2026), solar(31, 12, 2026)), { "2026-12-01": ["c"], "2026-12-30": ["b"], "2026-12-31": ["a", "b", "c"] });
+  assert.deepEqual(eventTitles(sources, solar(2, 1, 2027), solar(2, 1, 2027)), {});
 });

@@ -1,5 +1,5 @@
 export type Condition = "clear" | "partlyCloudy" | "cloudy" | "fog" | "rain" | "snow" | "storm";
-export type Place = { name: string; region: string; latitude: number; longitude: number };
+export type Place = { name: string; region: string; latitude: number; longitude: number; isAutomatic?: boolean };
 export type Weather = { temperature: number; high: number; low: number; condition: Condition; isDay: boolean; fetchedAt: number };
 
 export const REFRESH_AFTER = 30 * 60 * 1000;

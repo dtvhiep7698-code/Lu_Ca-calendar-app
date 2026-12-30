@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button } from "../../components/Button";
 import { Choices } from "../../components/Choices";
 import { DATE_FIELDS, DAY_FIELD, MONTH_FIELD, NumberFields } from "../../components/NumberFields";
@@ -53,6 +53,28 @@ function OriginalDate({ form, update }: { form: EventForm; update: (changes: Par
       )}
       {chosen?.isLeapMonth && <Text style={styles.text}>{t("event.leapDeath")}</Text>}
       {solar && solar.year < FIRST_VERIFIED_YEAR && <Text style={styles.text}>{t("event.verifyOldDate")}</Text>}
+    </View>
+  );
+}
+
+function LeapRuleHelp() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <View style={styles.group}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: isOpen }} onPress={() => setIsOpen(!isOpen)} style={styles.helpToggle}>
+        <Text style={styles.helpLabel}>{`${isOpen ? "▾" : "▸"} ${t("event.leapHelp")}`}</Text>
+      </Pressable>
+      {isOpen && (
+        <View style={styles.help}>
+          <Text style={styles.text}>{t("event.leapHelp.intro")}</Text>
+          {LEAP_RULES.map((rule) => (
+            <Text key={rule} style={styles.text}>
+              <Text style={styles.strong}>{`${t(`event.leapRule.${rule}`)}: `}</Text>
+              {t(`event.leapHelp.${rule}`)}
+            </Text>
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -160,12 +182,15 @@ export default function EventScreen() {
       )}
       {isDayThirty && <Text style={styles.text}>{t("event.shortMonth")}</Text>}
       {isYearly && (
-        <Choices
-          title={t("event.leapRule")}
-          options={LEAP_RULES.map((rule) => ({ value: rule, label: t(`event.leapRule.${rule}`) }))}
-          isSelected={(rule) => form.leapRule === rule}
-          onSelect={(leapRule) => update({ leapRule })}
-        />
+        <>
+          <Choices
+            title={t("event.leapRule")}
+            options={LEAP_RULES.map((rule) => ({ value: rule, label: t(`event.leapRule.${rule}`) }))}
+            isSelected={(rule) => form.leapRule === rule}
+            onSelect={(leapRule) => update({ leapRule })}
+          />
+          <LeapRuleHelp />
+        </>
       )}
       {form.recurrence !== "daily" && (
         <Choices
@@ -193,6 +218,10 @@ export default function EventScreen() {
 }
 
 const styles = StyleSheet.create({
+  helpToggle: { minHeight: 48, justifyContent: "center" },
+  helpLabel: { fontSize: 18, fontWeight: "700", color: COLORS.accent },
+  help: { gap: 10, padding: 14, borderRadius: 10, borderWidth: 1, borderColor: COLORS.engraved, backgroundColor: COLORS.paper },
+  strong: { fontWeight: "800" },
   group: { gap: 8 },
   heading: { fontSize: 18, fontWeight: "600", color: "#111" },
   text: { fontSize: 18, color: "#333" },

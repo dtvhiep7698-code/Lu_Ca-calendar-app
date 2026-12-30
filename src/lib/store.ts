@@ -8,6 +8,7 @@ database.execSync(`
   CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS day_notes (date TEXT PRIMARY KEY NOT NULL, note TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS disabled_holidays (id TEXT PRIMARY KEY NOT NULL);
+  CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS weather (id INTEGER PRIMARY KEY CHECK (id = 1), place TEXT NOT NULL, weather TEXT);
 `);
 
@@ -65,6 +66,18 @@ export function getSavedWeather(): { place: Place | null; weather: Weather | nul
 
 export function savePlace(place: Place): void {
   database.runSync("INSERT OR REPLACE INTO weather (id, place, weather) VALUES (1, ?, NULL)", JSON.stringify(place));
+}
+
+export function replacePlace(current: Place, next: Place): void {
+  database.runSync("UPDATE weather SET place = ?, weather = NULL WHERE place = ?", JSON.stringify(next), JSON.stringify(current));
+}
+
+export function getLanguage(): string | null {
+  return database.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'language'")?.value ?? null;
+}
+
+export function saveLanguage(language: string): void {
+  database.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES ('language', ?)", language);
 }
 
 export function saveWeather(place: Place, weather: Weather): void {
