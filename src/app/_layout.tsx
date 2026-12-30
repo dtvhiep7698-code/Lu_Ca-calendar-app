@@ -23,6 +23,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("tabs.calendar") }} />
         <Stack.Screen name="event/[id]" options={{ title: t("event.edit") }} />
         <Stack.Screen name="holidays" options={{ title: t("holidays.title") }} />
+        <Stack.Screen name="share" options={{ title: t("share.title") }} />
         <Stack.Screen name="place" options={{ title: t("place.title") }} />
         <Stack.Screen name="convert" options={{ title: t("convert.title") }} />
       </Stack>

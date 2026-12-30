@@ -51,6 +51,21 @@ export function formatSchedule(event: LunarEvent): string {
   return t("schedule.yearly", { day: event.lunarDay, month: event.lunarMonth ?? "" });
 }
 
+export function formatEventDetails(event: LunarEvent): string[] {
+  const offsets = [...event.reminderOffsets].sort((a, b) => b - a).map((days) => (days === 0 ? t("event.offset.sameDay") : t("event.offset.days", { days })));
+  const original = formatIso(event.originalSolarDate);
+  return [
+    event.title,
+    event.personName && `${t("event.personName")}: ${event.personName}`,
+    event.relationship && `${t("event.relationship")}: ${event.relationship}`,
+    formatSchedule(event),
+    original && t("share.original", { date: original }),
+    event.leapRule !== "regular" && `${t("event.leapRule")}: ${t(`event.leapRule.${event.leapRule}`)}`,
+    event.note && `${t("event.note")}: ${event.note}`,
+    offsets.length > 0 && `${t("event.reminders")}: ${offsets.join(", ")} (${event.reminderTime})`,
+  ].filter((line): line is string => Boolean(line));
+}
+
 export function formatReminder({ title, date, offset }: Reminder): { title: string; body: string } {
   const lunar = solarToLunar(date);
   const heading = offset === 0 ? t("notification.today", { title }) : offset === 1 ? t("notification.tomorrow", { title }) : t("notification.days", { days: offset, title });

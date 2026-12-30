@@ -35,6 +35,7 @@ export default function MemorialsScreen() {
       <View style={styles.actions}>
         <Button label={t("memorials.add")} onPress={() => router.push("/event/new")} />
         <Button label={t("memorials.holidays")} onPress={() => router.push("/holidays")} />
+        <Button label={t("share.title")} onPress={() => router.push("/share")} />
       </View>
       {isNotificationOff && (
         <View style={styles.item}>
