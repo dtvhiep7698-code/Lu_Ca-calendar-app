@@ -10,6 +10,7 @@ type Messages = typeof vi;
 type KeysOf<Value> = { [Key in keyof Messages]: Messages[Key] extends Value ? Key : never }[keyof Messages];
 
 const isVietnamese = Intl.DateTimeFormat().resolvedOptions().locale.startsWith("vi");
+export const language = isVietnamese ? "vi" : "en";
 const messages: Messages = isVietnamese ? vi : en;
 
 export function t(key: KeysOf<string>, params: Record<string, string | number> = {}): string {

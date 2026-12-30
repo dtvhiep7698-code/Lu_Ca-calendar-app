@@ -12,7 +12,7 @@ Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
 });
 
-function reminderSources(): ReminderSource[] {
+export function reminderSources(): ReminderSource[] {
   const disabled = listDisabledHolidays();
   return [
     ...listEvents().map((event) => ({

@@ -8,7 +8,7 @@ export function Screen({ title, hasNavigationBar = false, children }: { title: s
   const headerHeight = useHeaderHeight();
   return (
     <WoodBackground>
-      <SafeAreaView edges={hasNavigationBar ? ["left", "right", "bottom"] : undefined} style={styles.safeArea}>
+      <SafeAreaView edges={hasNavigationBar ? ["left", "right", "bottom"] : ["top", "left", "right"]} style={styles.safeArea}>
         <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={headerHeight} style={styles.keyboard}>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <Text accessibilityRole="header" style={styles.title}>{title}</Text>

@@ -17,6 +17,10 @@ export default function TabLayout() {
         <NativeTabs.Trigger.Label>{t("tabs.memorials")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="list.bullet" md="event_note" />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="utilities">
+        <NativeTabs.Trigger.Label>{t("tabs.utilities")}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="square.grid.2x2" md="widgets" />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
         <NativeTabs.Trigger.Label>{t("tabs.settings")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="gear" md="settings" />

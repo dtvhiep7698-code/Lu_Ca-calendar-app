@@ -1,5 +1,6 @@
 import { openDatabaseSync } from "expo-sqlite";
 import type { LunarEvent } from "./events";
+import type { Place, Weather } from "./weather";
 
 const database = openDatabaseSync("luca.db");
 database.execSync(`
@@ -7,6 +8,7 @@ database.execSync(`
   CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS day_notes (date TEXT PRIMARY KEY NOT NULL, note TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS disabled_holidays (id TEXT PRIMARY KEY NOT NULL);
+  CREATE TABLE IF NOT EXISTS weather (id INTEGER PRIMARY KEY CHECK (id = 1), place TEXT NOT NULL, weather TEXT);
 `);
 
 export function listEvents(): LunarEvent[] {
@@ -48,4 +50,17 @@ export function getNote(date: string): string {
 export function saveNote(date: string, note: string): void {
   if (note.trim() === "") database.runSync("DELETE FROM day_notes WHERE date = ?", date);
   else database.runSync("INSERT OR REPLACE INTO day_notes (date, note) VALUES (?, ?)", date, note);
+}
+
+export function getSavedWeather(): { place: Place | null; weather: Weather | null } {
+  const row = database.getFirstSync<{ place: string; weather: string | null }>("SELECT place, weather FROM weather");
+  return { place: row && JSON.parse(row.place), weather: row?.weather ? JSON.parse(row.weather) : null };
+}
+
+export function savePlace(place: Place): void {
+  database.runSync("INSERT OR REPLACE INTO weather (id, place, weather) VALUES (1, ?, NULL)", JSON.stringify(place));
+}
+
+export function saveWeather(place: Place, weather: Weather): void {
+  database.runSync("UPDATE weather SET weather = ? WHERE place = ?", JSON.stringify(weather), JSON.stringify(place));
 }
