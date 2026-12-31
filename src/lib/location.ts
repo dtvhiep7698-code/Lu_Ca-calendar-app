@@ -21,7 +21,9 @@ async function currentPosition() {
 
 export async function locate({ canAsk }: { canAsk: boolean }): Promise<Place | null> {
   try {
-    const permission = canAsk ? await Location.requestForegroundPermissionsAsync() : await Location.getForegroundPermissionsAsync();
+    const current = await Location.getForegroundPermissionsAsync();
+    const shouldAsk = !current.granted && (canAsk || current.status === Location.PermissionStatus.UNDETERMINED);
+    const permission = shouldAsk ? await Location.requestForegroundPermissionsAsync() : current;
     if (!permission.granted) return null;
     const position = (await Location.getLastKnownPositionAsync({ maxAge: MAX_AGE })) ?? (await currentPosition());
     if (!position) return null;

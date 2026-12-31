@@ -1,10 +1,10 @@
 import { router } from "expo-router";
 import { memo, useMemo, useRef } from "react";
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { formatLunar, formatSolar, t } from "../i18n";
 import { monthDays, toIsoDate, weekdayIndex, type CalendarDay } from "../lib/calendar";
 import { COLORS } from "../lib/colors";
-import { eventTitles } from "../lib/events";
+import { eventTitles, isPublicHoliday, isTet } from "../lib/events";
 import type { ReminderSource } from "../lib/reminders";
 
 export const MAX_FONT_SCALE = 1.4;
@@ -14,9 +14,8 @@ const PAGE_PADDING = 3;
 const CELL_FRAME = 12;
 const PHONE_CELL_WIDTH = 42;
 const WIDE_CELL_WIDTH = 60;
-
-const PHONE_CELL_HEIGHT = 64;
-const DIGITS_HEIGHT = 50;
+const PHONE_CELL_HEIGHT = 62;
+const DIGITS_HEIGHT = 48;
 
 export function cellScale(width: number): number {
   return Math.min(1.6, Math.max(0.75, ((width - 2 * PAGE_PADDING) / 7 - CELL_FRAME) / PHONE_CELL_WIDTH));
@@ -42,7 +41,7 @@ export const MonthGrid = memo(function MonthGrid({ index, width, height, notes, 
   const scale = Math.max(0.75, Math.min(cellScale(width), cellHeight / PHONE_CELL_HEIGHT / digitScale));
   const isWide = cellScale(width) * PHONE_CELL_WIDTH >= WIDE_CELL_WIDTH;
   const solarSize = { fontSize: 28 * scale, lineHeight: 30 * scale };
-  const lunarSize = { fontSize: 18 * scale, lineHeight: 20 * scale };
+  const lunarSize = { fontSize: 16 * scale, lineHeight: 18 * scale };
   const noteSize = { fontSize: isWide ? 15 : 12, lineHeight: isWide ? 18 : 14 };
   const noteLines = cellHeight - DIGITS_HEIGHT * scale * digitScale >= 1.8 * noteSize.lineHeight * digitScale ? 2 : 1;
   return (
@@ -71,10 +70,11 @@ export const MonthGrid = memo(function MonthGrid({ index, width, height, notes, 
                 }}
                 style={({ pressed }) => [styles.cell, isToday && styles.today, day.solar.day === selectedDay && styles.selected, pressed && styles.pressed]}
               >
-                <Text maxFontSizeMultiplier={MAX_DIGIT_SCALE} numberOfLines={1} style={[styles.solar, solarSize, column === 6 && styles.sunday]}>{day.solar.day}</Text>
+                <Text maxFontSizeMultiplier={MAX_DIGIT_SCALE} numberOfLines={1} style={[styles.solar, solarSize, (column === 6 || isPublicHoliday(day.solar, day.lunar)) && styles.red]}>{day.solar.day}</Text>
                 <Text maxFontSizeMultiplier={MAX_DIGIT_SCALE} numberOfLines={1} adjustsFontSizeToFit={label.length > 2} style={[styles.lunar, lunarSize]}>{label}</Text>
                 {note !== "" && <Text maxFontSizeMultiplier={MAX_DIGIT_SCALE} numberOfLines={noteLines} style={[styles.note, noteSize]}>{note}</Text>}
-                {events.length > 0 && <Text allowFontScaling={false} style={[styles.pin, { fontSize: isWide ? 22 : 14 }]}>📌</Text>}
+                {events.length > 0 && <Text allowFontScaling={false} style={[styles.pin, { fontSize: isWide ? 20 : 12 }]}>📌</Text>}
+                {isTet(day.lunar) && <Image accessible={false} source={require("../../assets/mai.png")} style={[styles.blossom, isWide && styles.wideBlossom]} />}
               </Pressable>
             );
           })}
@@ -93,8 +93,10 @@ const styles = StyleSheet.create({
   selected: { backgroundColor: "#FFE998", borderWidth: 3, borderTopColor: COLORS.engraved, borderLeftColor: COLORS.engraved, borderRightColor: COLORS.engraved, borderBottomColor: COLORS.engraved },
   pressed: { backgroundColor: "#E2CF9F" },
   solar: { fontWeight: "700", color: COLORS.ink },
-  sunday: { color: COLORS.sunday },
+  red: { color: COLORS.sunday },
   lunar: { fontWeight: "700", color: COLORS.accent },
   note: { alignSelf: "stretch", paddingHorizontal: 1, textAlign: "center", color: COLORS.ink, backgroundColor: "#FFE07A" },
-  pin: { position: "absolute", top: -7, right: -4 },
+  pin: { position: "absolute", top: -9, right: -7 },
+  blossom: { position: "absolute", top: -7, left: -3, width: 18, height: 18 },
+  wideBlossom: { width: 28, height: 28 },
 });

@@ -12,3 +12,5 @@ export const PHOTOS = [
   require("../../assets/photos/sunflower-sunset.webp"),
   require("../../assets/photos/terraces-sea.webp"),
 ];
+
+export const TET_PICTURE = require("../../assets/photos/mai-branch.webp");

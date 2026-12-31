@@ -130,3 +130,13 @@ export function eventTitles(sources: Titled[], first: SolarDate, last: SolarDate
   }
   return titles;
 }
+
+const PUBLIC_SOLAR_HOLIDAYS = ["1/1", "30/4", "1/5", "2/9"];
+
+export function isTet({ day, month, isLeapMonth }: LunarDate): boolean {
+  return month === 1 && day <= 3 && !isLeapMonth;
+}
+
+export function isPublicHoliday(solar: SolarDate, lunar = solarToLunar(solar)): boolean {
+  return isTet(lunar) || (lunar.month === 3 && lunar.day === 10 && !lunar.isLeapMonth) || PUBLIC_SOLAR_HOLIDAYS.includes(`${solar.day}/${solar.month}`);
+}
