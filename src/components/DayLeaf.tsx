@@ -31,7 +31,7 @@ export function DayLeaf({ solar, width, height }: { solar: SolarDate; width: num
         <Line style={[styles.year, text(27), { color }]}>{String(solar.year)}</Line>
         <Line style={[styles.month, text(17), { color }]}>{names("names.solarMonths")[solar.month - 1]}</Line>
       </View>
-      <Text allowFontScaling={false} style={[styles.solarDay, numeral(Math.min(height * 0.31, width * 0.52)), { color }]}>{solar.day}</Text>
+      <Text allowFontScaling={false} style={[styles.solarDay, numeral(Math.min(height * 0.31, width * 0.6)), { color }]}>{solar.day}</Text>
       <Image accessible={false} source={PHOTOS[toJulianDay(solar) % PHOTOS.length]} resizeMode="contain" style={styles.photo} />
       <View style={[styles.band, { backgroundColor: color, paddingVertical: 5 * unit }]}>
         <Line style={[styles.weekday, text(18)]}>{names("names.weekdaysOther")[weekdayIndex(solar)]}</Line>

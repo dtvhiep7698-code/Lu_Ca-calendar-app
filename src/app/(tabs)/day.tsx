@@ -13,7 +13,7 @@ import { eventTitles } from "../../lib/events";
 import { reminderSources } from "../../lib/notifications";
 
 const MARGIN = 16;
-const NOTE_PEEK = 84;
+const LEAF_GAP = 24;
 const MIN_LEAF_HEIGHT = 340;
 
 export default function DayScreen() {
@@ -31,7 +31,7 @@ export default function DayScreen() {
   const today = useToday();
   const solar = date ? parseIsoDate(date) : today;
   const isoDate = solar && toIsoDate(solar);
-  const leafHeight = Math.max(MIN_LEAF_HEIGHT, viewHeight - NOTE_PEEK);
+  const leafHeight = Math.max(MIN_LEAF_HEIGHT, viewHeight - LEAF_GAP);
 
   return (
     <WoodBackground>
