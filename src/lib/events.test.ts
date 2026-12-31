@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { solarToLunar } from "../../lunar.ts";
-import { addDays, daysBetween, eventTitles, HOLIDAYS, isPublicHoliday, lunarDateOptions, nextHoliday, nextOccurrences } from "./events.ts";
+import { addDays, daysBetween, eventTitles, HOLIDAYS, isPublicHoliday, pictureOfYear, lunarDateOptions, nextHoliday, nextOccurrences } from "./events.ts";
 import type { LunarEvent } from "./events.ts";
 import { emptyForm, formFromEvent, formOptions, mourningPeriodEnd, readForm } from "./eventForm.ts";
 import type { EventForm } from "./eventForm.ts";
@@ -131,4 +131,8 @@ test("lists event titles by day within a range", () => {
 test("finds the public holidays of a year", () => {
   const dates = Array.from({ length: 365 }, (_, index) => addDays(solar(1, 1, 2027), index)).filter((date) => isPublicHoliday(date));
   assert.deepEqual(labels(dates), ["1/1/2027", "6/2/2027", "7/2/2027", "8/2/2027", "16/4/2027", "30/4/2027", "1/5/2027", "2/9/2027"]);
+});
+
+test("changes the Tet picture every lunar year", () => {
+  for (const year of [2026, 2027, 2028]) assert.notEqual(pictureOfYear(["a", "b"], year), pictureOfYear(["a", "b"], year + 1));
 });

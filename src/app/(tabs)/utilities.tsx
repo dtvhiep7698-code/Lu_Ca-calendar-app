@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, Linking, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "../../components/AppText";
 import { solarToLunar, type SolarDate } from "../../../lunar";
 import appConfig from "../../../app.json";
@@ -13,6 +13,7 @@ import { toIsoDate } from "../../lib/calendar";
 import { COLORS } from "../../lib/colors";
 import { daysBetween, HOLIDAYS, nextHoliday } from "../../lib/events";
 import { reminderSources } from "../../lib/notifications";
+import { openPage } from "../../lib/openPage";
 import { weatherIcon } from "../../lib/weather";
 
 const LIST_LENGTH = 6;
@@ -20,7 +21,6 @@ const NEW_YEAR = HOLIDAYS[0];
 const NUMERAL_FONT_SCALE = 1.3;
 
 const showDay = (date: SolarDate) => router.navigate({ pathname: "/day", params: { date: toIsoDate(date) } });
-const openPage = (url: string) => void Linking.openURL(url).catch(() => Alert.alert(t("links.failed")));
 
 function WeatherCard() {
   const { place, weather, hasFailed, refresh } = useWeather();

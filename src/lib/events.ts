@@ -137,6 +137,10 @@ export function isTet({ day, month, isLeapMonth }: LunarDate): boolean {
   return month === 1 && day <= 3 && !isLeapMonth;
 }
 
+export function pictureOfYear<T>(pictures: T[], lunarYear: number): T {
+  return pictures[lunarYear % pictures.length];
+}
+
 export function isPublicHoliday(solar: SolarDate, lunar = solarToLunar(solar)): boolean {
   return isTet(lunar) || (lunar.month === 3 && lunar.day === 10 && !lunar.isLeapMonth) || PUBLIC_SOLAR_HOLIDAYS.includes(`${solar.day}/${solar.month}`);
 }

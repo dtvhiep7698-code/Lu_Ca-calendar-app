@@ -13,4 +13,8 @@ export const PHOTOS = [
   require("../../assets/photos/terraces-sea.webp"),
 ];
 
-export const TET_PICTURE = require("../../assets/photos/mai-branch.webp");
+export const TET_PICTURES = [
+  [require("../../assets/photos/tet-1-a.webp"), require("../../assets/photos/tet-1-b.webp")],
+  [require("../../assets/photos/tet-2-a.webp"), require("../../assets/photos/tet-2-b.webp")],
+  [require("../../assets/photos/tet-3-a.webp"), require("../../assets/photos/tet-3-b.webp")],
+];

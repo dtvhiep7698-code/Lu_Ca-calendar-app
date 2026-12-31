@@ -208,6 +208,7 @@
   "event.leapHelp.regular": "chỉ nhắc ở tháng thường, mỗi năm một lần. Đây là lựa chọn có sẵn.",
   "event.leapHelp.leap": "năm nào tháng đó bị nhuận thì nhắc ở tháng nhuận. Các năm khác vẫn nhắc ở tháng thường.",
   "event.leapHelp.both": "năm nào tháng đó bị nhuận thì nhắc hai lần, ở cả hai tháng. Các năm khác nhắc một lần.",
+  "settings.privacy": "Chính sách quyền riêng tư",
   "settings.language": "Ngôn ngữ",
   "names.solarMonthsOther": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   "names.weekdaysOther": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
