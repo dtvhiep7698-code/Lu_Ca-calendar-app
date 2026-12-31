@@ -2,6 +2,7 @@ import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "../../components/Button";
 import { DayNote } from "../../components/DayNote";
 import { LeafPager } from "../../components/LeafPager";
 import { WoodBackground } from "../../components/WoodBackground";
@@ -42,6 +43,7 @@ export default function DayScreen() {
               {solar && isoDate && viewHeight > 0 && (
                 <>
                   <LeafPager solar={solar} width={width - 2 * MARGIN} height={leafHeight} onChange={(next) => router.setParams({ date: toIsoDate(next) })} />
+                  <Button primary label={t("quality.open")} onPress={() => router.push({ pathname: "/quality", params: { date: isoDate } })} />
                   <DayNote key={isoDate} date={isoDate} events={eventTitles(sources, solar, solar)[isoDate] ?? []} />
                 </>
               )}

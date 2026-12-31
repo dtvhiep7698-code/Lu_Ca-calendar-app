@@ -222,5 +222,19 @@
   "deviceCalendar.none": "Máy chưa có lịch nào để ghi vào. Hãy đăng nhập tài khoản Google trong cài đặt máy rồi thử lại.",
   "deviceCalendar.noPermission": "Lu_Ca chưa được phép dùng lịch của máy.",
   "deviceCalendar.openSettings": "Mở cài đặt để cho phép",
-  "deviceCalendar.eventNote": "{schedule}. Thêm từ app Lu_Ca."
+  "deviceCalendar.eventNote": "{schedule}. Thêm từ app Lu_Ca.",
+  "quality.title": "Ngày tốt/xấu",
+  "quality.open": "Xem ngày tốt/xấu",
+  "quality.canChi": "Can chi ngày",
+  "quality.officer": "Trực",
+  "quality.officerBoundary": "Đây là ngày chuyển tiết khí, nên một số lịch có thể ghi trực khác.",
+  "quality.conflict": "Tuổi xung",
+  "quality.hours": "Giờ hoàng đạo (giờ tốt)",
+  "quality.hourRange": "{start} đến {end} giờ",
+  "quality.disclaimer": "Theo quan niệm dân gian, chỉ để tham khảo.",
+  "quality.online": "Xem chi tiết trên lichngaytot.com",
+  "quality.onlineNote": "Nút này mở trang web bên ngoài, có thể có quảng cáo. App chỉ gửi ngày bạn đang xem.",
+  "quality.opening": "Đang mở, xin chờ…",
+  "quality.offline": "Chưa mở được trang. Phần này cần có mạng, hãy kiểm tra mạng rồi thử lại.",
+  "names.officers": ["Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế"]
 }
