@@ -41,6 +41,7 @@ yarn-error.*
 /android
 
 *.apk
+*.aab
 
 # local module build output
 modules/**/build/

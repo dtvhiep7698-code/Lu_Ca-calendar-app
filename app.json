@@ -24,7 +24,10 @@
         "android.permission.USE_EXACT_ALARM"
       ],
       "blockedPermissions": [
-        "android.permission.ACCESS_FINE_LOCATION"
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
       ]
     },
     "plugins": [
@@ -48,6 +51,7 @@
       "storeName": "Lịch Vạn Niên Lu_Ca",
       "dayQualityUrl": "https://lichngaytot.com/xem-ngay-tot-xau-{date}",
       "fortuneUrl": "https://cohoc.net/gieo-que-luc-hao.html",
+      "privacyUrl": "https://github.com/dtvhiep7698-code/Lu_Ca-calendar-app/blob/main/PRIVACY.md",
       "prayersUrl": "https://lichngaytot.com/van-khan-co-truyen.html"
     }
   }

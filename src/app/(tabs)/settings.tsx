@@ -7,6 +7,7 @@ import { Button } from "../../components/Button";
 import { Choices } from "../../components/Choices";
 import { Screen } from "../../components/Screen";
 import { language, t } from "../../i18n";
+import { openPage } from "../../lib/openPage";
 import { saveSetting } from "../../lib/store";
 
 const LANGUAGES = [{ value: "vi", label: "Tiếng Việt" }, { value: "en", label: "English" }];
@@ -25,6 +26,7 @@ export default function SettingsScreen() {
       <Choices title={t("settings.language")} options={LANGUAGES} isSelected={(value) => value === language} onSelect={(value) => changeSetting("language", language, value)} />
       <Choices title={t("settings.textSize")} options={TEXT_SIZES} isSelected={(value) => value === textSize} onSelect={(value) => changeSetting("textSize", textSize, value)} />
       <Button label={t("backup.title")} onPress={() => router.push("/backup")} />
+      <Button label={t("settings.privacy")} onPress={() => openPage(appConfig.expo.extra.privacyUrl)} />
       <Text style={styles.body}>{appConfig.expo.extra.storeName}</Text>
       <Text style={styles.body}>{t("settings.version", { version: appConfig.expo.version })}</Text>
     </Screen>

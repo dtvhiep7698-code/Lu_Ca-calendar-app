@@ -208,6 +208,7 @@
   "event.leapHelp.regular": "reminds you only in the regular month, once a year. This is the default.",
   "event.leapHelp.leap": "reminds you in the leap month when that month repeats, and in the regular month in other years.",
   "event.leapHelp.both": "reminds you twice, in both months, when that month repeats, and once in other years.",
+  "settings.privacy": "Privacy policy",
   "settings.language": "Language",
   "names.solarMonthsOther": ["Tháng Một", "Tháng Hai", "Tháng Ba", "Tháng Tư", "Tháng Năm", "Tháng Sáu", "Tháng Bảy", "Tháng Tám", "Tháng Chín", "Tháng Mười", "Tháng Mười Một", "Tháng Mười Hai"],
   "names.weekdaysOther": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"],
