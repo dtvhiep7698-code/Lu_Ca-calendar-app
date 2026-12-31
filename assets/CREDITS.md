@@ -19,9 +19,9 @@ All images are CC0 or marked public domain (no attribution required), except the
 | wood@2x.jpg | Poly Haven | https://polyhaven.com/a/white_maple_veneer |
 | photos/tet-1-a.webp | Travel Photographer | https://stocksnap.io/photo/fireworks-celebration-R4GSFACUEC |
 | photos/tet-1-b.webp | Travel Photographer | https://stocksnap.io/photo/fireworks-celebration-MGV2HJCQXT |
-| photos/tet-2-a.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31731274632 and https://www.flickr.com/photos/143279016@N06/31878858845, on a mat drawn for this app |
-| photos/tet-2-b.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31878865875, on an altar drawn for this app |
+| photos/tet-2-a.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31731274632 and https://www.flickr.com/photos/143279016@N06/31878858845, on "Tatami 82617.jpg" by YDK1122 (Wikimedia Commons) |
+| photos/tet-2-b.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31878865875, in front of "Tết 2024 nhà mình (cúng Tết đầu năm, bàn thờ gia tiên) (1).jpg" by Phương Huy (Wikimedia Commons) |
 | photos/tet-3-a.webp | Phương Huy | Wikimedia Commons, "SG th1n2023 (hoa mai đón Tết 2023).jpg" |
-| photos/tet-3-b.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31878856385, on a floor drawn for this app |
+| photos/tet-3-b.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31878856385, on "Wooden floor 01 context (Poly Haven).jpg" (Wikimedia Commons) |
 | mai@3x.png | Lu_Ca | Drawn for this app |
 | icon.png, android-icon-*.png | Lu_Ca | App logo, designed with Gemini |
