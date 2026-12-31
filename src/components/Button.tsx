@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
+import { Text } from "./AppText";
 import { COLORS } from "../lib/colors";
 
 type Props = { label: string; onPress: () => void; accessibilityLabel?: string; selected?: boolean; primary?: boolean };

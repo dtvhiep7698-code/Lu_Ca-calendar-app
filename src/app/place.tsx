@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Keyboard, Pressable, StyleSheet, Text, TextInput } from "react-native";
+import { Keyboard, Pressable, StyleSheet } from "react-native";
+import { Text, TextInput } from "../components/AppText";
 import { Button } from "../components/Button";
 import { Choices } from "../components/Choices";
 import { Screen } from "../components/Screen";

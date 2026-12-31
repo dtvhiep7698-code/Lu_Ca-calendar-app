@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "../../components/AppText";
 import { solarToLunar, type SolarDate } from "../../../lunar";
 import appConfig from "../../../app.json";
 import { Button } from "../../components/Button";

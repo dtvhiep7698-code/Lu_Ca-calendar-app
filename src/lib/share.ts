@@ -62,6 +62,12 @@ function pickFields(event: LunarEvent): LunarEvent {
   return { id, kind, title, personName, relationship, lunarDay, lunarMonth, originalSolarDate, recurrence, startDate, endDate, leapRule, reminderOffsets, reminderTime, note, updatedAt };
 }
 
+export function parseEventList(list: unknown): LunarEvent[] | null {
+  if (!Array.isArray(list) || !list.every(isEvent)) return null;
+  const events = list.map(pickFields);
+  return new Set(events.map(({ id }) => id)).size === events.length ? events : null;
+}
+
 export function parseSharedEvents(text: string): LunarEvent[] | null {
   let data: any;
   try {
@@ -69,10 +75,9 @@ export function parseSharedEvents(text: string): LunarEvent[] | null {
   } catch {
     return null;
   }
-  if (data?.format !== FORMAT || data.version !== VERSION || !Array.isArray(data.events) || data.events.length === 0) return null;
-  if (!data.events.every(isEvent)) return null;
-  const events: LunarEvent[] = data.events.map(pickFields);
-  return new Set(events.map(({ id }) => id)).size === events.length ? events : null;
+  if (data?.format !== FORMAT || data.version !== VERSION) return null;
+  const events = parseEventList(data.events);
+  return events && events.length > 0 ? events : null;
 }
 
 export function planImport(incoming: LunarEvent[], existing: LunarEvent[]): ImportItem[] {

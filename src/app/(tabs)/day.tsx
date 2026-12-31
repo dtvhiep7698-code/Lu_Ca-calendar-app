@@ -1,6 +1,7 @@
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
-import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Text } from "../../components/AppText";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "../../components/Button";
 import { DayNote } from "../../components/DayNote";
@@ -21,8 +22,8 @@ export default function DayScreen() {
   const { date } = useLocalSearchParams<{ date?: string }>();
   const { width } = useWindowDimensions();
   const [viewHeight, setViewHeight] = useState(0);
-  const [sources, setSources] = useState(reminderSources);
-  useFocusEffect(useCallback(() => setSources(reminderSources()), []));
+  const [{ sources, visit }, setMarks] = useState(() => ({ sources: reminderSources(), visit: 0 }));
+  useFocusEffect(useCallback(() => setMarks((marks) => ({ sources: reminderSources(), visit: marks.visit + 1 })), []));
   const { top } = useSafeAreaInsets();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useEffect(() => {
@@ -44,7 +45,7 @@ export default function DayScreen() {
                 <>
                   <LeafPager solar={solar} width={width - 2 * MARGIN} height={leafHeight} onChange={(next) => router.setParams({ date: toIsoDate(next) })} />
                   <Button primary label={t("quality.open")} onPress={() => router.push({ pathname: "/quality", params: { date: isoDate } })} />
-                  <DayNote key={isoDate} date={isoDate} events={eventTitles(sources, solar, solar)[isoDate] ?? []} />
+                  <DayNote key={`${isoDate} ${visit}`} date={isoDate} events={eventTitles(sources, solar, solar)[isoDate] ?? []} />
                 </>
               )}
               {!solar && <Text style={styles.invalid}>{t("day.invalid")}</Text>}

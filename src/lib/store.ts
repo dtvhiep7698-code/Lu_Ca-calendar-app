@@ -1,4 +1,5 @@
 import { openDatabaseSync } from "expo-sqlite";
+import type { Backup, RestorePlan } from "./backup";
 import type { CalendarLink } from "./calendarPlan";
 import type { LunarEvent } from "./events";
 import type { Place, Weather } from "./weather";
@@ -23,16 +24,19 @@ export function getEvent(id: string): LunarEvent | null {
   return row && JSON.parse(row.data);
 }
 
+function writeEvent(event: LunarEvent): void {
+  database.runSync("INSERT OR REPLACE INTO events (id, data) VALUES (?, ?)", event.id, JSON.stringify(event));
+}
+
 export function saveEvent(event: Omit<LunarEvent, "id" | "updatedAt">, existingId: string | null): void {
   const id = existingId ?? database.getFirstSync<{ id: string }>("SELECT lower(hex(randomblob(16))) AS id")?.id;
   if (!id) throw new Error("Could not create an event id");
-  const data: LunarEvent = { ...event, id, updatedAt: new Date().toISOString() };
-  database.runSync("INSERT OR REPLACE INTO events (id, data) VALUES (?, ?)", id, JSON.stringify(data));
+  writeEvent({ ...event, id, updatedAt: new Date().toISOString() });
 }
 
 export function importEvents(events: LunarEvent[]): void {
   database.withTransactionSync(() => {
-    for (const event of events) database.runSync("INSERT OR REPLACE INTO events (id, data) VALUES (?, ?)", event.id, JSON.stringify(event));
+    for (const event of events) writeEvent(event);
   });
 }
 
@@ -86,12 +90,24 @@ export function replacePlace(current: Place, next: Place): void {
   database.runSync("UPDATE weather SET place = ?, weather = NULL WHERE place = ?", JSON.stringify(next), JSON.stringify(current));
 }
 
-export function getLanguage(): string | null {
-  return database.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'language'")?.value ?? null;
+export function getSetting(key: "language" | "textSize"): string | null {
+  return database.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value ?? null;
 }
 
-export function saveLanguage(language: string): void {
-  database.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES ('language', ?)", language);
+export function saveSetting(key: "language" | "textSize", value: string): void {
+  database.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", key, value);
+}
+
+export function readBackup(): Backup {
+  return { events: listEvents(), notes: listNotes(), disabledHolidays: listDisabledHolidays() };
+}
+
+export function restoreBackup({ added, updated, notes, disabledHolidays }: RestorePlan): void {
+  database.withTransactionSync(() => {
+    for (const event of [...added, ...updated]) writeEvent(event);
+    for (const [date, note] of Object.entries(notes)) saveNote(date, note);
+    for (const id of disabledHolidays) setHolidayEnabled(id, false);
+  });
 }
 
 export function saveWeather(place: Place, weather: Weather): void {

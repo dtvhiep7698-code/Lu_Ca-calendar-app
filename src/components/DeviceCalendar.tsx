@@ -1,6 +1,7 @@
 import type { ExpoCalendar } from "expo-calendar";
 import { useState } from "react";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
+import { Text } from "./AppText";
 import { t } from "../i18n";
 import { CALENDAR_YEARS } from "../lib/calendarPlan";
 import { COLORS } from "../lib/colors";

@@ -1,7 +1,8 @@
 import { useLocalSearchParams } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useState, type ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../components/AppText";
 import appConfig from "../../app.json";
 import { solarToLunar } from "../../lunar";
 import { Button } from "../components/Button";

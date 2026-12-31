@@ -1,30 +1,18 @@
-import { getDocumentAsync } from "expo-document-picker";
-import { File, Paths } from "expo-file-system";
-import { shareAsync } from "expo-sharing";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../components/AppText";
 import { Button } from "../components/Button";
 import { Screen } from "../components/Screen";
 import { SwitchRow } from "../components/SwitchRow";
 import { formatEventDetails, formatSchedule, t } from "../i18n";
 import { COLORS } from "../lib/colors";
 import { syncDeviceCalendar } from "../lib/deviceCalendar";
+import { readPickedFile, sendJsonFile } from "../lib/files";
 import { enableNotifications, syncReminders } from "../lib/notifications";
 import { MAX_FILE_SIZE, parseSharedEvents, planImport, serializeEvents, type ImportItem } from "../lib/share";
 import { importEvents, listEvents } from "../lib/store";
 
 const FILE_NAME = "Lu_Ca-ngay-gio.json";
-
-async function readPickedFile(): Promise<string | null> {
-  const { assets } = await getDocumentAsync({ type: "*/*", copyToCacheDirectory: true });
-  if (!assets) return null;
-  const file = new File(assets[0].uri);
-  try {
-    return file.size > MAX_FILE_SIZE ? "" : await file.text();
-  } finally {
-    file.delete();
-  }
-}
 
 function Preview({ item: { event, current, status } }: { item: ImportItem }) {
   const after = formatEventDetails(event);
@@ -55,10 +43,7 @@ export default function ShareScreen() {
   const send = async () => {
     setMessage("");
     try {
-      const file = new File(Paths.cache, FILE_NAME);
-      file.create({ overwrite: true });
-      await file.write(serializeEvents(selected));
-      await shareAsync(file.uri, { mimeType: "application/json", dialogTitle: t("share.send") });
+      await sendJsonFile(FILE_NAME, serializeEvents(selected), t("share.send"));
     } catch {
       setMessage(t("share.sendFailed"));
     }
@@ -68,7 +53,7 @@ export default function ShareScreen() {
     setItems([]);
     setMessage("");
     try {
-      const text = await readPickedFile();
+      const text = await readPickedFile(MAX_FILE_SIZE);
       if (text === null) return;
       const incoming = parseSharedEvents(text);
       if (incoming) setItems(planImport(incoming, listEvents()));

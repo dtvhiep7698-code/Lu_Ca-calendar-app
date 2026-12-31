@@ -1,6 +1,7 @@
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FlatList, Image, PixelRatio, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { FlatList, Image, PixelRatio, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Text, useFontScale } from "../../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../../components/Button";
 import { cellScale, MAX_DIGIT_SCALE, MAX_FONT_SCALE, MonthGrid } from "../../components/MonthGrid";
@@ -28,7 +29,8 @@ const readMarks = () => ({ notes: listNotes(), sources: reminderSources() });
 
 export default function CalendarScreen() {
   const { date, request } = useLocalSearchParams<{ date?: string; request?: string }>();
-  const { width, fontScale } = useWindowDimensions();
+  const { width } = useWindowDimensions();
+  const fontScale = useFontScale();
   const pageWidth = PixelRatio.roundToNearestPixel(width - 2 * (PLAQUE_MARGIN + PLAQUE_BORDER));
   const isWide = width / fontScale >= WIDE_SCREEN;
   const today = useToday();
@@ -90,7 +92,7 @@ export default function CalendarScreen() {
             <Image accessible={false} source={require("../../../assets/stripes.png")} resizeMode="repeat" fadeDuration={0} style={styles.weekend} />
             <View style={styles.weekdays}>
               {names("names.weekdaysShort").map((name) => (
-                <Text key={name} maxFontSizeMultiplier={MAX_FONT_SCALE} style={styles.weekday}>{name}</Text>
+                <Text key={name} maxFontSizeMultiplier={MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit style={styles.weekday}>{name}</Text>
               ))}
             </View>
             <FlatList
@@ -142,6 +144,6 @@ const styles = StyleSheet.create({
   plaque: { flexGrow: 1, marginHorizontal: PLAQUE_MARGIN, marginBottom: 18, backgroundColor: "#D9B98A", borderRadius: 8, overflow: "hidden", borderWidth: PLAQUE_BORDER, borderColor: "#A9743F", boxShadow: "0 8px 16px rgba(60, 35, 10, 0.55)" },
   weekend: { position: "absolute", top: 0, right: 0, height: "100%", width: `${200 / 7}%` },
   weekdays: { flexDirection: "row", backgroundColor: COLORS.bar, paddingVertical: 6 },
-  weekday: { flex: 1, textAlign: "center", fontSize: 18, fontWeight: "800", color: COLORS.engraved },
+  weekday: { flex: 1, paddingHorizontal: 3, textAlign: "center", fontSize: 18, fontWeight: "800", color: COLORS.engraved },
   list: { flexGrow: 1 },
 });

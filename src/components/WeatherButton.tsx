@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
+import { Text } from "./AppText";
 import { useWeather } from "../hooks/useWeather";
 import { t } from "../i18n";
 import { COLORS } from "../lib/colors";

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text, TextInput } from "./AppText";
 import { t } from "../i18n";
 import { COLORS } from "../lib/colors";
 import { getNote, saveNote } from "../lib/store";

@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "../../components/AppText";
 import { Button } from "../../components/Button";
 import { Choices } from "../../components/Choices";
 import { DeviceCalendar } from "../../components/DeviceCalendar";
@@ -8,7 +9,7 @@ import { DATE_FIELDS, DAY_FIELD, MONTH_FIELD, NumberFields } from "../../compone
 import { Screen } from "../../components/Screen";
 import { SwitchRow } from "../../components/SwitchRow";
 import { useToday } from "../../hooks/useToday";
-import { formatLunar, formatNext, t } from "../../i18n";
+import { formatLunar, formatOffset, formatNext, t } from "../../i18n";
 import { COLORS } from "../../lib/colors";
 import { syncDeviceCalendar } from "../../lib/deviceCalendar";
 import { emptyForm, formFromEvent, formOptions, mourningPeriodEnd, readDate, readForm, type EventForm, type FormError } from "../../lib/eventForm";
@@ -199,7 +200,7 @@ export default function EventScreen() {
       {form.recurrence !== "daily" && (
         <Choices
           title={t("event.reminders")}
-          options={OFFSETS.map((days) => ({ value: days, label: days === 0 ? t("event.offset.sameDay") : t("event.offset.days", { days }) }))}
+          options={OFFSETS.map((days) => ({ value: days, label: formatOffset(days) }))}
           isSelected={(days) => form.reminderOffsets.includes(days)}
           onSelect={toggleOffset}
         />

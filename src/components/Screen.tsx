@@ -1,6 +1,7 @@
 import { useHeaderHeight } from "expo-router/react-navigation";
 import type { ReactNode } from "react";
-import { KeyboardAvoidingView, ScrollView, StyleSheet, Text } from "react-native";
+import { KeyboardAvoidingView, ScrollView, StyleSheet } from "react-native";
+import { Text } from "./AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WoodBackground } from "./WoodBackground";
 

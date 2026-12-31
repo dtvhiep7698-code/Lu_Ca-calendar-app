@@ -3,7 +3,7 @@ import { solarToLunar } from "../../lunar";
 import { parseIsoDate, weekdayIndex, type CanChi } from "../lib/calendar";
 import { daysBetween, type LunarEvent } from "../lib/events";
 import type { Reminder } from "../lib/reminders";
-import { getLanguage } from "../lib/store";
+import { getSetting } from "../lib/store";
 import en from "./en.json";
 import vi from "./vi.json";
 
@@ -11,7 +11,7 @@ type Messages = typeof vi;
 type KeysOf<Value> = { [Key in keyof Messages]: Messages[Key] extends Value ? Key : never }[keyof Messages];
 
 const deviceLanguage = Intl.DateTimeFormat().resolvedOptions().locale.startsWith("vi") ? "vi" : "en";
-export const language = getLanguage() ?? deviceLanguage;
+export const language = getSetting("language") ?? deviceLanguage;
 const messages: Messages = language === "vi" ? vi : en;
 
 export function t(key: KeysOf<string>, params: Record<string, string | number> = {}): string {
@@ -52,8 +52,12 @@ export function formatSchedule(event: LunarEvent): string {
   return t("schedule.yearly", { day: event.lunarDay, month: event.lunarMonth ?? "" });
 }
 
+export function formatOffset(days: number): string {
+  return days === 0 ? t("event.offset.sameDay") : t(days === 1 ? "event.offset.day" : "event.offset.days", { days });
+}
+
 export function formatEventDetails(event: LunarEvent): string[] {
-  const offsets = [...event.reminderOffsets].sort((a, b) => b - a).map((days) => (days === 0 ? t("event.offset.sameDay") : t("event.offset.days", { days })));
+  const offsets = [...event.reminderOffsets].sort((a, b) => b - a).map(formatOffset);
   const original = formatIso(event.originalSolarDate);
   return [
     event.title,
