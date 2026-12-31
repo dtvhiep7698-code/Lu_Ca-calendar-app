@@ -209,5 +209,18 @@
   "event.leapHelp.both": "năm nào tháng đó bị nhuận thì nhắc hai lần, ở cả hai tháng. Các năm khác nhắc một lần.",
   "settings.language": "Ngôn ngữ",
   "names.solarMonthsOther": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-  "names.weekdaysOther": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+  "names.weekdaysOther": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  "deviceCalendar.title": "Lịch của máy (Google Calendar)",
+  "deviceCalendar.hint": "Thêm sự kiện này vào lịch của máy, đúng ngày dương cho từng năm trong {years} năm tới. Tên sự kiện và ngày âm sẽ nằm trong lịch bạn chọn. Lịch Google sẽ đưa chúng lên tài khoản Google của bạn.",
+  "deviceCalendar.add": "Thêm vào lịch của máy",
+  "deviceCalendar.choose": "Chọn lịch để thêm vào:",
+  "deviceCalendar.added": "✓ Đã có trong lịch của máy cho {years} năm tới. Khi bạn sửa hoặc xóa sự kiện ở đây, lịch của máy sẽ đổi theo.",
+  "deviceCalendar.remove": "Xóa khỏi lịch của máy",
+  "deviceCalendar.removed": "Đã xóa khỏi lịch của máy.",
+  "deviceCalendar.working": "Đang làm, xin chờ…",
+  "deviceCalendar.failed": "Chưa làm xong. Hãy kiểm tra quyền dùng lịch rồi thử lại.",
+  "deviceCalendar.none": "Máy chưa có lịch nào để ghi vào. Hãy đăng nhập tài khoản Google trong cài đặt máy rồi thử lại.",
+  "deviceCalendar.noPermission": "Lu_Ca chưa được phép dùng lịch của máy.",
+  "deviceCalendar.openSettings": "Mở cài đặt để cho phép",
+  "deviceCalendar.eventNote": "{schedule}. Thêm từ app Lu_Ca."
 }

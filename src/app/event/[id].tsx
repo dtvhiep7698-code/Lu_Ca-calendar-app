@@ -3,12 +3,14 @@ import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button } from "../../components/Button";
 import { Choices } from "../../components/Choices";
+import { DeviceCalendar } from "../../components/DeviceCalendar";
 import { DATE_FIELDS, DAY_FIELD, MONTH_FIELD, NumberFields } from "../../components/NumberFields";
 import { Screen } from "../../components/Screen";
 import { SwitchRow } from "../../components/SwitchRow";
 import { useToday } from "../../hooks/useToday";
 import { formatLunar, formatNext, t } from "../../i18n";
 import { COLORS } from "../../lib/colors";
+import { syncDeviceCalendar } from "../../lib/deviceCalendar";
 import { emptyForm, formFromEvent, formOptions, mourningPeriodEnd, readDate, readForm, type EventForm, type FormError } from "../../lib/eventForm";
 import { DEFAULT_OFFSETS, nextOccurrences } from "../../lib/events";
 import { enableNotifications, syncReminders } from "../../lib/notifications";
@@ -99,6 +101,7 @@ export default function EventScreen() {
   const save = () => {
     if (typeof result === "string") return setError(result);
     saveEvent(result, existing?.id ?? null);
+    void syncDeviceCalendar();
     void enableNotifications({ canOpenSettings: false });
     router.back();
   };
@@ -112,6 +115,7 @@ export default function EventScreen() {
         style: "destructive",
         onPress: () => {
           deleteEvent(existing.id);
+          void syncDeviceCalendar();
           void syncReminders();
           router.back();
         },
@@ -212,6 +216,7 @@ export default function EventScreen() {
       {typeof result !== "string" && <Text style={styles.lunar}>{t("event.next", { date: formatNext(preview ?? undefined, today) })}</Text>}
       {error && <Text accessibilityRole="alert" accessibilityLiveRegion="assertive" style={styles.error}>{t(`event.error.${error}`)}</Text>}
       <Button primary label={t("event.save")} onPress={save} />
+      {existing?.recurrence === "yearly" && <DeviceCalendar event={existing} />}
       {existing && <Button label={t("event.delete")} onPress={confirmDelete} />}
     </Screen>
   );

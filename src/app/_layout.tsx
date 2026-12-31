@@ -4,6 +4,7 @@ import { AppState } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { t } from "../i18n";
 import { COLORS } from "../lib/colors";
+import { syncDeviceCalendar } from "../lib/deviceCalendar";
 import { syncReminders } from "../lib/notifications";
 
 export const unstable_settings = { initialRouteName: "(tabs)" };
@@ -11,8 +12,11 @@ export const unstable_settings = { initialRouteName: "(tabs)" };
 export default function RootLayout() {
   useEffect(() => {
     void syncReminders();
+    void syncDeviceCalendar();
     const subscription = AppState.addEventListener("change", (state) => {
-      if (state === "active") void syncReminders();
+      if (state !== "active") return;
+      void syncReminders();
+      void syncDeviceCalendar();
     });
     return () => subscription.remove();
   }, []);
