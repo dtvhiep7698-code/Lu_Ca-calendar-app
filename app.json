@@ -33,6 +33,7 @@
       "expo-sqlite",
       "expo-location",
       "expo-calendar",
+      "expo-web-browser",
       [
         "expo-notifications",
         {
@@ -45,6 +46,7 @@
     "scheme": "luca",
     "extra": {
       "storeName": "Lịch Vạn Niên Lu_Ca",
+      "dayQualityUrl": "https://lichngaytot.com/xem-ngay-tot-xau-{date}",
       "fortuneUrl": "https://cohoc.net/gieo-que-luc-hao.html",
       "prayersUrl": "https://lichngaytot.com/van-khan-co-truyen.html"
     }

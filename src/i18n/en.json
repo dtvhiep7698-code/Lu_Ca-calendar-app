@@ -222,5 +222,19 @@
   "deviceCalendar.none": "There is no calendar to write to. Sign in to a Google account in the phone settings and try again.",
   "deviceCalendar.noPermission": "Lu_Ca is not allowed to use the phone calendar.",
   "deviceCalendar.openSettings": "Open settings to allow it",
-  "deviceCalendar.eventNote": "{schedule}. Added by the Lu_Ca app."
+  "deviceCalendar.eventNote": "{schedule}. Added by the Lu_Ca app.",
+  "quality.title": "Good and bad days",
+  "quality.open": "See good and bad days",
+  "quality.canChi": "Can chi of the day",
+  "quality.officer": "Day officer (trực)",
+  "quality.officerBoundary": "The solar term changes on this day, so some calendars may show another officer.",
+  "quality.conflict": "Conflicting zodiac sign",
+  "quality.hours": "Auspicious hours",
+  "quality.hourRange": "{start}:00 to {end}:00",
+  "quality.disclaimer": "Based on folk belief, for reference only.",
+  "quality.online": "See details on lichngaytot.com",
+  "quality.onlineNote": "This opens an outside website that may show ads. The app sends only the day you are viewing.",
+  "quality.opening": "Opening, please wait…",
+  "quality.offline": "Could not open the page. This part needs the internet. Check your connection and try again.",
+  "names.officers": ["Kiến (Establish)", "Trừ (Remove)", "Mãn (Full)", "Bình (Balance)", "Định (Settle)", "Chấp (Hold)", "Phá (Break)", "Nguy (Danger)", "Thành (Success)", "Thu (Receive)", "Khai (Open)", "Bế (Close)"]
 }
