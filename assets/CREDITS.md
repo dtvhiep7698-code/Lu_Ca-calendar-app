@@ -1,6 +1,6 @@
 # Image credits
 
-All images are CC0 (no attribution required). Photos are cropped to 960x540 and filtered to look painted, with faded edges. The wood grain contrast is increased.
+All images are CC0 or marked public domain (no attribution required), except the logo, which is made for this app. Photos are cropped to 960x540 and filtered to look painted, with faded edges. The wood grain contrast is increased.
 
 | File | Creator | Source |
 | --- | --- | --- |
@@ -17,4 +17,11 @@ All images are CC0 (no attribution required). Photos are cropped to 960x540 and 
 | photos/terraces-water.webp | ASAKAWA KOHJI | Wikimedia Commons, "Rice terraces by ASAKAWA KOHJI.jpg" |
 | photos/yellow-orchid.webp | Matt Bango | https://stocksnap.io/photo/orchid-flower-HAGLK6YPGT |
 | wood@2x.jpg | Poly Haven | https://polyhaven.com/a/white_maple_veneer |
-| mai@3x.png, photos/mai-branch.webp | Lu_Ca | Drawn for this app |
+| photos/tet-1-a.webp | Travel Photographer | https://stocksnap.io/photo/fireworks-celebration-R4GSFACUEC |
+| photos/tet-1-b.webp | Travel Photographer | https://stocksnap.io/photo/fireworks-celebration-MGV2HJCQXT |
+| photos/tet-2-a.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31731274632 and https://www.flickr.com/photos/143279016@N06/31878858845, on a mat drawn for this app |
+| photos/tet-2-b.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31878865875, on an altar drawn for this app |
+| photos/tet-3-a.webp | Phương Huy | Wikimedia Commons, "SG th1n2023 (hoa mai đón Tết 2023).jpg" |
+| photos/tet-3-b.webp | Quách Triều | https://www.flickr.com/photos/143279016@N06/31878856385, on a floor drawn for this app |
+| mai@3x.png | Lu_Ca | Drawn for this app |
+| icon.png, android-icon-*.png | Lu_Ca | App logo, designed with Gemini |
