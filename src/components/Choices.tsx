@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "./AppText";
 import { Button } from "./Button";
 
 type Props<Value> = { title?: string; options: { value: Value; label: string }[]; isSelected: (value: Value) => boolean; onSelect: (value: Value) => void };

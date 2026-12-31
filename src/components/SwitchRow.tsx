@@ -1,4 +1,5 @@
-import { StyleSheet, Switch, Text, View } from "react-native";
+import { StyleSheet, Switch, View } from "react-native";
+import { Text } from "./AppText";
 import { COLORS } from "../lib/colors";
 
 type Props = { label: string; detail?: string; value: boolean; onValueChange: (value: boolean) => void };

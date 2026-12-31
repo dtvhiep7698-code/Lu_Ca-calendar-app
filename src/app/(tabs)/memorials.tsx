@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
+import { AppState, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "../../components/AppText";
 import { Button } from "../../components/Button";
 import { Screen } from "../../components/Screen";
 import { useToday } from "../../hooks/useToday";

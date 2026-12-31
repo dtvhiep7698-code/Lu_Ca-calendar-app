@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../components/AppText";
 import { solarToLunar } from "../../lunar";
 import { Button } from "../components/Button";
 import { DATE_FIELDS, NumberFields } from "../components/NumberFields";

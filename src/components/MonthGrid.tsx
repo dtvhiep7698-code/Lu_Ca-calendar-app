@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { memo, useMemo, useRef } from "react";
-import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Text, useFontScale } from "./AppText";
 import { formatLunar, formatSolar, t } from "../i18n";
 import { monthDays, toIsoDate, weekdayIndex, type CalendarDay } from "../lib/calendar";
 import { COLORS } from "../lib/colors";
@@ -36,7 +37,7 @@ export const MonthGrid = memo(function MonthGrid({ index, width, height, notes, 
   const weeks = Array.from({ length: Math.ceil((blanks + days.length) / 7) }, (_, week) =>
     Array.from({ length: 7 }, (_, column): CalendarDay | undefined => days[week * 7 + column - blanks]),
   );
-  const digitScale = Math.min(useWindowDimensions().fontScale, MAX_DIGIT_SCALE);
+  const digitScale = Math.min(useFontScale(), MAX_DIGIT_SCALE);
   const cellHeight = (height - 2 * PAGE_PADDING) / weeks.length - CELL_FRAME + 2;
   const scale = Math.max(0.75, Math.min(cellScale(width), cellHeight / PHONE_CELL_HEIGHT / digitScale));
   const isWide = cellScale(width) * PHONE_CELL_WIDTH >= WIDE_CELL_WIDTH;
