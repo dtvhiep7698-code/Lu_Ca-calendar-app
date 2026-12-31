@@ -8,6 +8,7 @@ import { Screen } from "../components/Screen";
 import { SwitchRow } from "../components/SwitchRow";
 import { formatEventDetails, formatSchedule, t } from "../i18n";
 import { COLORS } from "../lib/colors";
+import { syncDeviceCalendar } from "../lib/deviceCalendar";
 import { enableNotifications, syncReminders } from "../lib/notifications";
 import { MAX_FILE_SIZE, parseSharedEvents, planImport, serializeEvents, type ImportItem } from "../lib/share";
 import { importEvents, listEvents } from "../lib/store";
@@ -88,6 +89,7 @@ export default function ShareScreen() {
     setEvents(listEvents());
     setMessage(t("share.imported", { count: changes.length }));
     void syncReminders();
+    void syncDeviceCalendar();
     void enableNotifications({ canOpenSettings: false });
   };
 

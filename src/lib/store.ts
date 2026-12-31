@@ -1,4 +1,5 @@
 import { openDatabaseSync } from "expo-sqlite";
+import type { CalendarLink } from "./calendarPlan";
 import type { LunarEvent } from "./events";
 import type { Place, Weather } from "./weather";
 
@@ -8,6 +9,7 @@ database.execSync(`
   CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS day_notes (date TEXT PRIMARY KEY NOT NULL, note TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS disabled_holidays (id TEXT PRIMARY KEY NOT NULL);
+  CREATE TABLE IF NOT EXISTS calendar_links (deviceEventId TEXT PRIMARY KEY NOT NULL, eventId TEXT NOT NULL, calendarId TEXT NOT NULL, solarDate TEXT NOT NULL, content TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS weather (id INTEGER PRIMARY KEY CHECK (id = 1), place TEXT NOT NULL, weather TEXT);
 `);
@@ -36,6 +38,18 @@ export function importEvents(events: LunarEvent[]): void {
 
 export function deleteEvent(id: string): void {
   database.runSync("DELETE FROM events WHERE id = ?", id);
+}
+
+export function listCalendarLinks(eventId: string | null = null): CalendarLink[] {
+  return database.getAllSync<CalendarLink>("SELECT * FROM calendar_links WHERE ? IS NULL OR eventId = ? ORDER BY solarDate", eventId, eventId);
+}
+
+export function saveCalendarLink({ deviceEventId, eventId, calendarId, solarDate, content }: CalendarLink): void {
+  database.runSync("INSERT OR REPLACE INTO calendar_links (deviceEventId, eventId, calendarId, solarDate, content) VALUES (?, ?, ?, ?, ?)", deviceEventId, eventId, calendarId, solarDate, content);
+}
+
+export function deleteCalendarLink(deviceEventId: string): void {
+  database.runSync("DELETE FROM calendar_links WHERE deviceEventId = ?", deviceEventId);
 }
 
 export function listDisabledHolidays(): string[] {

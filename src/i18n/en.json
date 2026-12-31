@@ -209,5 +209,18 @@
   "event.leapHelp.both": "reminds you twice, in both months, when that month repeats, and once in other years.",
   "settings.language": "Language",
   "names.solarMonthsOther": ["Tháng Một", "Tháng Hai", "Tháng Ba", "Tháng Tư", "Tháng Năm", "Tháng Sáu", "Tháng Bảy", "Tháng Tám", "Tháng Chín", "Tháng Mười", "Tháng Mười Một", "Tháng Mười Hai"],
-  "names.weekdaysOther": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
+  "names.weekdaysOther": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"],
+  "deviceCalendar.title": "Phone calendar (Google Calendar)",
+  "deviceCalendar.hint": "Add this event to your phone calendar on the right solar date for each of the next {years} years. The event name and lunar date will be in the calendar you choose. A Google calendar will upload them to your Google account.",
+  "deviceCalendar.add": "Add to phone calendar",
+  "deviceCalendar.choose": "Choose a calendar:",
+  "deviceCalendar.added": "✓ In your phone calendar for the next {years} years. If you edit or delete the event here, the phone calendar follows.",
+  "deviceCalendar.remove": "Remove from phone calendar",
+  "deviceCalendar.removed": "Removed from the phone calendar.",
+  "deviceCalendar.working": "Working, please wait…",
+  "deviceCalendar.failed": "Could not finish. Check the calendar permission and try again.",
+  "deviceCalendar.none": "There is no calendar to write to. Sign in to a Google account in the phone settings and try again.",
+  "deviceCalendar.noPermission": "Lu_Ca is not allowed to use the phone calendar.",
+  "deviceCalendar.openSettings": "Open settings to allow it",
+  "deviceCalendar.eventNote": "{schedule}. Added by the Lu_Ca app."
 }
