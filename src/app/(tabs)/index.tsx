@@ -1,20 +1,22 @@
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useRef, useState } from "react";
-import { FlatList, Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { FlatList, Image, PixelRatio, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../../components/Button";
-import { MAX_DIGIT_SCALE, MAX_FONT_SCALE, MonthGrid } from "../../components/MonthGrid";
+import { cellScale, MAX_DIGIT_SCALE, MAX_FONT_SCALE, MonthGrid } from "../../components/MonthGrid";
+import { WeatherButton } from "../../components/WeatherButton";
 import { WoodBackground } from "../../components/WoodBackground";
 import { useToday } from "../../hooks/useToday";
-import { useWeather } from "../../hooks/useWeather";
 import { names, t } from "../../i18n";
-import { monthAt, monthDays, monthIndex, MONTH_COUNT } from "../../lib/calendar";
+import { monthAt, monthDays, monthIndex, MONTH_COUNT, parseIsoDate } from "../../lib/calendar";
 import { COLORS } from "../../lib/colors";
+import { reminderSources } from "../../lib/notifications";
 import { listNotes } from "../../lib/store";
-import { weatherIcon } from "../../lib/weather";
 
 const PLAQUE_MARGIN = 10;
 const PLAQUE_BORDER = 1;
+const WIDE_SCREEN = 520;
+const ROW_HEIGHT = 74;
 const MONTH_INDEXES = Array.from({ length: MONTH_COUNT }, (_, index) => index);
 
 function lunarMonths(index: number): string {
@@ -22,50 +24,68 @@ function lunarMonths(index: number): string {
   return [...new Set(labels)].join(", ");
 }
 
+const readMarks = () => ({ notes: listNotes(), sources: reminderSources() });
+
 export default function CalendarScreen() {
+  const { date, request } = useLocalSearchParams<{ date?: string; request?: string }>();
   const { width, fontScale } = useWindowDimensions();
-  const pageWidth = width - 2 * (PLAQUE_MARGIN + PLAQUE_BORDER);
+  const pageWidth = PixelRatio.roundToNearestPixel(width - 2 * (PLAQUE_MARGIN + PLAQUE_BORDER));
+  const isWide = width / fontScale >= WIDE_SCREEN;
   const today = useToday();
-  const { place, weather } = useWeather();
   const todayIndex = monthIndex(today);
   const [index, setIndex] = useState(todayIndex);
-  const currentIndex = useRef(todayIndex);
-  const [notes, setNotes] = useState(listNotes);
-  useFocusEffect(useCallback(() => setNotes(listNotes()), []));
+  const [selected, setSelected] = useState<ReturnType<typeof parseIsoDate>>(null);
+  const [{ notes, sources }, setMarks] = useState(readMarks);
+  useFocusEffect(useCallback(() => setMarks(readMarks()), []));
+  const [gridHeight, setGridHeight] = useState(0);
   const list = useRef<FlatList<number>>(null);
-
-  const selectMonth = (next: number) => {
-    currentIndex.current = next;
-    setIndex(next);
-  };
 
   const showMonth = (next: number) => {
     if (next < 0 || next >= MONTH_COUNT) return;
-    selectMonth(next);
+    setIndex(next);
     list.current?.scrollToIndex({ index: next, animated: false });
   };
+
+  useEffect(() => {
+    const target = parseIsoDate(date ?? "");
+    if (!target) return;
+    setSelected(target);
+    showMonth(monthIndex(target));
+  }, [date, request]);
+
+  const heading = (
+    <View
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLiveRegion="polite"
+      accessibilityActions={[{ name: "increment", label: t("calendar.nextMonth") }, { name: "decrement", label: t("calendar.previousMonth") }]}
+      onAccessibilityAction={({ nativeEvent }) => showMonth(index + (nativeEvent.actionName === "increment" ? 1 : -1))}
+      style={isWide && styles.wideHeading}
+    >
+      <Text maxFontSizeMultiplier={MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit style={styles.title}>{t("calendar.month", monthAt(index))}</Text>
+      <Text maxFontSizeMultiplier={MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit style={styles.subtitle}>{t("calendar.lunarMonths", { months: lunarMonths(index) })}</Text>
+    </View>
+  );
 
   return (
     <WoodBackground>
       <SafeAreaView edges={["top", "left", "right"]} style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.header}>
-            <Button label="←" accessibilityLabel={t("calendar.previousMonth")} onPress={() => showMonth(currentIndex.current - 1)} />
-            <View style={styles.heading} accessibilityLiveRegion="polite">
-              <Text accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit style={styles.title}>{t("calendar.month", monthAt(index))}</Text>
-              <Text maxFontSizeMultiplier={MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit style={styles.subtitle}>{t("calendar.lunarMonths", { months: lunarMonths(index) })}</Text>
-            </View>
-            <Button label="→" accessibilityLabel={t("calendar.nextMonth")} onPress={() => showMonth(currentIndex.current + 1)} />
-          </View>
-          <View style={styles.actions}>
-            <Button label={t("calendar.today")} onPress={() => showMonth(todayIndex)} />
-            <Button label={t("calendar.convert")} onPress={() => router.push("/convert")} />
+            <WeatherButton />
+            {isWide && heading}
             <Button
-              label={weather ? `${weatherIcon(weather)} ${weather.temperature}°` : t("weather.title")}
-              accessibilityLabel={weather && place ? t("weather.spoken", { place: place.name, temperature: weather.temperature, condition: t(`weather.${weather.condition}`) }) : undefined}
-              onPress={() => (place ? router.navigate("/utilities") : router.push("/place"))}
+              label={t("calendar.today")}
+              onPress={() => {
+                setSelected(null);
+                showMonth(todayIndex);
+              }}
             />
           </View>
+          {!isWide && heading}
+          <Pressable accessibilityRole="search" onPress={() => router.push("/convert")} style={({ pressed }) => [styles.search, pressed && styles.pressed]}>
+            <Text maxFontSizeMultiplier={MAX_DIGIT_SCALE} numberOfLines={1} style={styles.searchText}>{`🔍  ${t("calendar.search")}`}</Text>
+          </Pressable>
           <View style={styles.plaque}>
             <Image accessible={false} source={require("../../../assets/stripes.png")} resizeMode="repeat" fadeDuration={0} style={styles.weekend} />
             <View style={styles.weekdays}>
@@ -74,11 +94,12 @@ export default function CalendarScreen() {
               ))}
             </View>
             <FlatList
-              key={width}
+              key={pageWidth}
               ref={list}
-              style={[styles.list, { minHeight: 6 * 72 * Math.min(fontScale, MAX_DIGIT_SCALE) }]}
+              style={[styles.list, { width: pageWidth, minHeight: 6 * ROW_HEIGHT * Math.min(cellScale(pageWidth), 1) * Math.min(fontScale, MAX_DIGIT_SCALE) }]}
+              onLayout={({ nativeEvent }) => setGridHeight(nativeEvent.layout.height)}
               data={MONTH_INDEXES}
-              extraData={[today, notes]}
+              extraData={[today, notes, sources, selected, gridHeight]}
               keyExtractor={String}
               horizontal
               pagingEnabled
@@ -88,8 +109,18 @@ export default function CalendarScreen() {
               maxToRenderPerBatch={2}
               windowSize={5}
               getItemLayout={(_, item) => ({ length: pageWidth, offset: pageWidth * item, index: item })}
-              onMomentumScrollEnd={(event) => selectMonth(Math.round(event.nativeEvent.contentOffset.x / pageWidth))}
-              renderItem={({ item }) => <MonthGrid index={item} width={pageWidth} notes={notes} todayDay={item === todayIndex ? today.day : null} />}
+              onMomentumScrollEnd={(event) => setIndex(Math.round(event.nativeEvent.contentOffset.x / pageWidth))}
+              renderItem={({ item }) => (
+                <MonthGrid
+                  index={item}
+                  width={pageWidth}
+                  height={gridHeight}
+                  notes={notes}
+                  sources={sources}
+                  todayDay={item === todayIndex ? today.day : null}
+                  selectedDay={selected && item === monthIndex(selected) ? selected.day : null}
+                />
+              )}
             />
           </View>
         </ScrollView>
@@ -100,15 +131,17 @@ export default function CalendarScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 12, paddingTop: 8, gap: 8 },
-  heading: { flex: 1, alignItems: "center" },
-  title: { fontSize: 26, fontWeight: "700", color: COLORS.engraved, textAlign: "center" },
+  content: { flexGrow: 1 },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingTop: 8, gap: 10 },
+  wideHeading: { flex: 1 },
+  title: { fontSize: 28, fontWeight: "800", color: COLORS.engraved, textAlign: "center" },
   subtitle: { fontSize: 17, fontWeight: "600", color: COLORS.accent, textAlign: "center" },
-  actions: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 8, paddingVertical: 8 },
-  plaque: { flexGrow: 1, marginHorizontal: PLAQUE_MARGIN, marginBottom: 12, backgroundColor: "rgba(150, 95, 40, 0.22)", borderRadius: 8, overflow: "hidden", borderWidth: PLAQUE_BORDER, borderColor: "#A9743F" },
+  search: { minHeight: 48, justifyContent: "center", marginHorizontal: 12, marginVertical: 8, paddingHorizontal: 14, borderRadius: 24, borderWidth: 1, borderColor: COLORS.engraved, backgroundColor: COLORS.paper },
+  pressed: { opacity: 0.6 },
+  searchText: { fontSize: 18, color: COLORS.engraved },
+  plaque: { flexGrow: 1, marginHorizontal: PLAQUE_MARGIN, marginBottom: 18, backgroundColor: "#D9B98A", borderRadius: 8, overflow: "hidden", borderWidth: PLAQUE_BORDER, borderColor: "#A9743F", boxShadow: "0 8px 16px rgba(60, 35, 10, 0.55)" },
   weekend: { position: "absolute", top: 0, right: 0, height: "100%", width: `${200 / 7}%` },
   weekdays: { flexDirection: "row", backgroundColor: COLORS.bar, paddingVertical: 6 },
   weekday: { flex: 1, textAlign: "center", fontSize: 18, fontWeight: "800", color: COLORS.engraved },
-  content: { flexGrow: 1 },
   list: { flexGrow: 1 },
 });

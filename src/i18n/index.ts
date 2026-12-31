@@ -3,15 +3,16 @@ import { solarToLunar } from "../../lunar";
 import { parseIsoDate, weekdayIndex, type CanChi } from "../lib/calendar";
 import { daysBetween, type LunarEvent } from "../lib/events";
 import type { Reminder } from "../lib/reminders";
+import { getLanguage } from "../lib/store";
 import en from "./en.json";
 import vi from "./vi.json";
 
 type Messages = typeof vi;
 type KeysOf<Value> = { [Key in keyof Messages]: Messages[Key] extends Value ? Key : never }[keyof Messages];
 
-const isVietnamese = Intl.DateTimeFormat().resolvedOptions().locale.startsWith("vi");
-export const language = isVietnamese ? "vi" : "en";
-const messages: Messages = isVietnamese ? vi : en;
+const deviceLanguage = Intl.DateTimeFormat().resolvedOptions().locale.startsWith("vi") ? "vi" : "en";
+export const language = getLanguage() ?? deviceLanguage;
+const messages: Messages = language === "vi" ? vi : en;
 
 export function t(key: KeysOf<string>, params: Record<string, string | number> = {}): string {
   return messages[key].replace(/\{(\w+)\}/g, (_, name: string) => String(params[name]));

@@ -18,6 +18,6 @@ export function SwitchRow({ label, detail, value, onValueChange }: Props) {
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 },
   text: { flex: 1 },
-  label: { fontSize: 18, color: "#111" },
-  detail: { fontSize: 16, color: COLORS.engraved },
+  label: { fontSize: 21, fontWeight: "700", color: COLORS.ink },
+  detail: { fontSize: 18, color: COLORS.ink },
 });

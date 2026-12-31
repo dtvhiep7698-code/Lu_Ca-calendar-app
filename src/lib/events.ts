@@ -1,6 +1,6 @@
 import { fromJulianDay, lunarToSolar, solarToLunar, toJulianDay } from "../../lunar.ts";
 import type { LunarDate, SolarDate } from "../../lunar.ts";
-import { isSupportedSolarDate, LAST_YEAR, parseIsoDate } from "./calendar.ts";
+import { isSupportedSolarDate, LAST_YEAR, parseIsoDate, toIsoDate } from "./calendar.ts";
 
 export type EventKind = "memorial" | "birthday" | "custom" | "holiday";
 export type Recurrence = "yearly" | "monthly" | "daily";
@@ -115,4 +115,28 @@ export function holidayDates(holiday: Holiday, from: SolarDate, count: number): 
 
 export function nextHoliday(holiday: Holiday, from: SolarDate): SolarDate | undefined {
   return holidayDates(holiday, from, 1).at(0);
+}
+
+type Titled = { title: string; nextDates: (from: SolarDate, count: number) => SolarDate[] };
+
+export function eventTitles(sources: Titled[], first: SolarDate, last: SolarDate): Record<string, string[]> {
+  const titles: Record<string, string[]> = {};
+  for (const { title, nextDates } of sources) {
+    let date = nextDates(first, 1).at(0);
+    while (date && daysBetween(date, last) >= 0) {
+      (titles[toIsoDate(date)] ??= []).push(title);
+      date = nextDates(addDays(date, 1), 1).at(0);
+    }
+  }
+  return titles;
+}
+
+const PUBLIC_SOLAR_HOLIDAYS = ["1/1", "30/4", "1/5", "2/9"];
+
+export function isTet({ day, month, isLeapMonth }: LunarDate): boolean {
+  return month === 1 && day <= 3 && !isLeapMonth;
+}
+
+export function isPublicHoliday(solar: SolarDate, lunar = solarToLunar(solar)): boolean {
+  return isTet(lunar) || (lunar.month === 3 && lunar.day === 10 && !lunar.isLeapMonth) || PUBLIC_SOLAR_HOLIDAYS.includes(`${solar.day}/${solar.month}`);
 }

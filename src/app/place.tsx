@@ -6,6 +6,7 @@ import { Choices } from "../components/Choices";
 import { Screen } from "../components/Screen";
 import { language, t } from "../i18n";
 import { COLORS } from "../lib/colors";
+import { locate } from "../lib/location";
 import { savePlace } from "../lib/store";
 import { COMMON_PLACES, searchPlaces, type Place } from "../lib/weather";
 
@@ -17,6 +18,13 @@ export default function PlaceScreen() {
   const select = (place: Place) => {
     savePlace(place);
     router.back();
+  };
+
+  const locateMe = async () => {
+    setMessage(t("weather.locating"));
+    const place = await locate({ canAsk: true });
+    if (place) select(place);
+    else setMessage(t("place.locationFailed"));
   };
 
   const search = async () => {
@@ -36,6 +44,8 @@ export default function PlaceScreen() {
 
   return (
     <Screen hasNavigationBar title={t("place.title")}>
+      <Button primary label={t("place.useLocation")} onPress={() => void locateMe()} />
+      <Text style={styles.body}>{t("place.common")}</Text>
       <Choices options={COMMON_PLACES.map(({ name }) => ({ value: name, label: name }))} isSelected={() => false} onSelect={(name) => select(COMMON_PLACES.find((place) => place.name === name)!)} />
       <Text style={styles.body}>{t("place.other")}</Text>
       <TextInput

@@ -43,6 +43,7 @@ export default function ConvertScreen() {
             <Text style={styles.main}>{fromLunar ? formatSolar(solar) : formatLunar(lunar)}</Text>
             <Text style={styles.text}>{fromLunar ? formatLunar(lunar) : formatSolar(solar)}</Text>
             <Text style={styles.text}>{t("date.lunarYear", { year: lunar.year })}</Text>
+            <Button primary label={t("convert.openMonth")} onPress={() => router.navigate({ pathname: "/", params: { date: toIsoDate(solar), request: String(Date.now()) } })} />
             <Button label={t("convert.openDay")} onPress={() => router.navigate({ pathname: "/day", params: { date: toIsoDate(solar) } })} />
           </>
         )}

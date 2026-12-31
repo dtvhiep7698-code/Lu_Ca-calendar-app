@@ -1,14 +1,16 @@
 export const PHOTOS = [
-  require("../../assets/photos/lotus.jpg"),
-  require("../../assets/photos/halong-boat.jpg"),
-  require("../../assets/photos/yellow-orchid.jpg"),
-  require("../../assets/photos/terraces-gold.jpg"),
-  require("../../assets/photos/sunflowers.jpg"),
-  require("../../assets/photos/bamboo.jpg"),
-  require("../../assets/photos/tea.jpg"),
-  require("../../assets/photos/terraces-water.jpg"),
-  require("../../assets/photos/red-orchid.jpg"),
-  require("../../assets/photos/halong-village.jpg"),
-  require("../../assets/photos/sunflower-sunset.jpg"),
-  require("../../assets/photos/terraces-sea.jpg"),
+  require("../../assets/photos/lotus.webp"),
+  require("../../assets/photos/halong-boat.webp"),
+  require("../../assets/photos/yellow-orchid.webp"),
+  require("../../assets/photos/terraces-gold.webp"),
+  require("../../assets/photos/sunflowers.webp"),
+  require("../../assets/photos/bamboo.webp"),
+  require("../../assets/photos/tea.webp"),
+  require("../../assets/photos/terraces-water.webp"),
+  require("../../assets/photos/red-orchid.webp"),
+  require("../../assets/photos/halong-village.webp"),
+  require("../../assets/photos/sunflower-sunset.webp"),
+  require("../../assets/photos/terraces-sea.webp"),
 ];
+
+export const TET_PICTURE = require("../../assets/photos/mai-branch.webp");
