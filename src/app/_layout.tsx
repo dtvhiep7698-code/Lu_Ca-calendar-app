@@ -1,16 +1,21 @@
 import { Stack } from "expo-router";
 import { useEffect } from "react";
-import { AppState } from "react-native";
+import { Alert, AppState } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { t } from "../i18n";
 import { COLORS } from "../lib/colors";
+import { isWeakDevice } from "../lib/device";
 import { syncDeviceCalendar } from "../lib/deviceCalendar";
 import { syncReminders } from "../lib/notifications";
+import { getSetting, saveSetting } from "../lib/store";
 
 export const unstable_settings = { initialRouteName: "(tabs)" };
 
 export default function RootLayout() {
   useEffect(() => {
+    if (isWeakDevice && !getSetting("weakDeviceNotice")) {
+      Alert.alert(t("weakDevice.title"), t("weakDevice.message"), [{ text: t("weakDevice.accept"), onPress: () => saveSetting("weakDeviceNotice", "seen") }]);
+    }
     void syncReminders();
     void syncDeviceCalendar();
     const subscription = AppState.addEventListener("change", (state) => {

@@ -32,10 +32,15 @@ export function reminderSources(): ReminderSource[] {
   ];
 }
 
+let lastScheduled = "";
+
 async function replaceReminders(): Promise<void> {
   if (!(await hasNotificationPermission())) return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, { name: t("notification.channel"), importance: Notifications.AndroidImportance.HIGH });
   const reminders = planReminders(reminderSources(), new Date());
+  const planned = JSON.stringify(reminders);
+  if (planned === lastScheduled) return;
+  lastScheduled = "";
   const plannedIds = new Set(reminders.map(({ id }) => id));
   for (const { identifier } of await Notifications.getAllScheduledNotificationsAsync()) {
     if (!plannedIds.has(identifier)) await Notifications.cancelScheduledNotificationAsync(identifier);
@@ -47,6 +52,7 @@ async function replaceReminders(): Promise<void> {
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminder.fireAt, channelId: CHANNEL_ID },
     });
   }
+  lastScheduled = planned;
 }
 
 let lastSync = Promise.resolve();

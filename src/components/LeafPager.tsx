@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { memo, useLayoutEffect, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
@@ -13,7 +13,7 @@ const TURN_VELOCITY = 500;
 const FOLD_ANGLE = (40 * Math.PI) / 180;
 const EASING = Easing.out(Easing.cubic);
 
-function TurningLeaf({ julianDay, position, width, height }: { julianDay: number; position: SharedValue<number>; width: number; height: number }) {
+const TurningLeaf = memo(function TurningLeaf({ julianDay, position, width, height }: { julianDay: number; position: SharedValue<number>; width: number; height: number }) {
   const reach = Math.hypot(width, height);
   const fold = useDerivedValue(() => {
     const turned = Math.min(1, Math.max(0, position.value - julianDay));
@@ -34,16 +34,16 @@ function TurningLeaf({ julianDay, position, width, height }: { julianDay: number
         <Animated.View style={[styles.strip, styles.castShadow, strip, alongFold]} />
       </Animated.View>
       <Animated.View style={[styles.kept, { left: -reach, top: -reach, width: 2 * reach, height: reach }, alongFold]}>
-        <Animated.View style={[styles.sheetSide, { left: reach, top: reach }, page, frontStyle]}>
+        <Animated.View renderToHardwareTextureAndroid style={[styles.sheetSide, { left: reach, top: reach }, page, frontStyle]}>
           <DayLeaf solar={fromJulianDay(julianDay)} width={width} height={height} />
         </Animated.View>
-        <Animated.View style={[styles.sheetSide, styles.back, { left: reach, top: reach }, page, backStyle]}>
+        <Animated.View renderToHardwareTextureAndroid style={[styles.sheetSide, styles.back, { left: reach, top: reach }, page, backStyle]}>
           <Animated.View style={[styles.strip, styles.curl, strip, alongFold]} />
         </Animated.View>
       </Animated.View>
     </Animated.View>
   );
-}
+});
 
 export function LeafPager({ solar, width, height, onChange }: { solar: SolarDate; width: number; height: number; onChange: (date: SolarDate) => void }) {
   const julianDay = toJulianDay(solar);

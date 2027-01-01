@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULT_OFFSETS, HOLIDAYS, holidayDates, nextOccurrences, type LunarEvent } from "./events.ts";
+import type { SolarDate } from "../../lunar.ts";
+import { toSolarDate } from "./calendar.ts";
+import { addDays, DEFAULT_OFFSETS, HOLIDAYS, holidayDates, nextOccurrences, type LunarEvent } from "./events.ts";
 import { MAX_REMINDERS, planReminders, type ReminderSource } from "./reminders.ts";
 
 const base: LunarEvent = {
@@ -42,4 +44,35 @@ test("stops daily reminders at the end date and skips events without reminders",
   const daily = source({ recurrence: "daily", startDate: "2026-12-29", endDate: "2027-01-02", reminderOffsets: [0], reminderTime: "17:30" });
   const plan = planReminders([daily, source({ id: "c", reminderOffsets: [] })], new Date(2026, 11, 30, 18));
   assert.deepEqual(plan.map(({ id }) => id), ["2026-12-31T17:30#a#0", "2027-01-01T17:30#a#0", "2027-01-02T17:30#a#0"]);
+});
+
+test("gives the same plan as looking 62 dates ahead, without computing that many", () => {
+  const events = Array.from({ length: 24 }, (_, index) =>
+    source({
+      id: `e${index}`,
+      recurrence: index % 6 === 5 ? "monthly" : "yearly",
+      lunarDay: 1 + ((index * 7) % 30),
+      lunarMonth: 1 + (index % 12),
+      leapRule: (["regular", "leap", "both"] as const)[index % 3],
+      reminderOffsets: [[7, 3, 1, 0], [30, 0], [0], []][index % 4],
+    }),
+  );
+  const daily = source({ id: "d", recurrence: "daily", startDate: "2027-05-01", endDate: "2027-06-15", reminderOffsets: [0, 3] });
+  for (const sources of [holidays, events.slice(0, 1), events.slice(5, 6), [daily], [...events, daily, ...holidays]]) {
+    for (const now of [new Date(2027, 0, 10, 9), new Date(2028, 4, 31, 23), new Date(2099, 10, 1)]) {
+      let largest = 0;
+      const counted = sources.map((item) => ({ ...item, nextDates: (from: SolarDate, count: number) => { largest = Math.max(largest, count); return item.nextDates(from, count); } }));
+      const expected = sources
+        .flatMap(({ id, offsets, time, nextDates }) => nextDates(toSolarDate(now), 62).flatMap((date) => offsets.map((offset) => {
+          const { day, month, year } = addDays(date, -offset);
+          const [hour, minute] = time.split(":").map(Number);
+          return { id, offset, date, fireAt: new Date(year, month - 1, day, hour, minute) };
+        })))
+        .filter(({ fireAt }) => fireAt > now)
+        .sort((a, b) => a.fireAt.getTime() - b.fireAt.getTime())
+        .slice(0, MAX_REMINDERS);
+      assert.deepEqual(planReminders(counted, now).map(({ date, offset, fireAt }) => ({ date, offset, fireAt })), expected.map(({ date, offset, fireAt }) => ({ date, offset, fireAt })));
+      if (sources === holidays && now.getFullYear() < 2099) assert.ok(largest <= 8);
+    }
+  }
 });

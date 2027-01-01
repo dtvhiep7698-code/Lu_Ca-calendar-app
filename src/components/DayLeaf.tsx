@@ -3,6 +3,7 @@ import { solarToLunar, toJulianDay, type SolarDate } from "../../lunar";
 import { formatCanChi, names, t } from "../i18n";
 import { dayCanChi, lunarMonthLength, monthCanChi, solarTerm, weekdayIndex, yearCanChi } from "../lib/calendar";
 import { COLORS, dayColor } from "../lib/colors";
+import { isWeakDevice } from "../lib/device";
 import { isTet, pictureOfYear } from "../lib/events";
 import { PHOTOS, TET_PICTURES } from "../lib/photos";
 
@@ -32,8 +33,8 @@ export function DayLeaf({ solar, width, height }: { solar: SolarDate; width: num
         <Line style={[styles.year, text(27), { color }]}>{String(solar.year)}</Line>
         <Line style={[styles.month, text(17), { color }]}>{names("names.solarMonths")[solar.month - 1]}</Line>
       </View>
-      <Text allowFontScaling={false} style={[styles.solarDay, numeral(Math.min(height * 0.31, width * 0.6)), { color }]}>{solar.day}</Text>
-      <Image accessible={false} source={isTet(lunar) ? pictureOfYear(TET_PICTURES[lunar.day - 1], lunar.year) : PHOTOS[toJulianDay(solar) % PHOTOS.length]} resizeMode="contain" style={styles.photo} />
+      <Text allowFontScaling={false} style={[styles.solarDay, numeral(isWeakDevice ? Math.min(height * 0.5, width * 0.8) : Math.min(height * 0.31, width * 0.6)), { color }]}>{solar.day}</Text>
+      {isWeakDevice ? <View style={styles.photo} /> : <Image accessible={false} source={isTet(lunar) ? pictureOfYear(TET_PICTURES[lunar.day - 1], lunar.year) : PHOTOS[toJulianDay(solar) % PHOTOS.length]} resizeMode="contain" style={styles.photo} />}
       <View style={[styles.band, { backgroundColor: color, paddingVertical: 5 * unit }]}>
         <Line style={[styles.weekday, text(18)]}>{names("names.weekdaysOther")[weekdayIndex(solar)]}</Line>
         <Line style={[styles.weekday, styles.mainWeekday, text(25)]}>{names("names.weekdays")[weekdayIndex(solar)]}</Line>

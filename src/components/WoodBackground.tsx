@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import { COLORS } from "../lib/colors";
+import { isWeakDevice } from "../lib/device";
 
 export function WoodBackground({ children }: { children: ReactNode }) {
   return (
     <View style={styles.background}>
-      <Image accessible={false} source={require("../../assets/wood.jpg")} resizeMode="repeat" fadeDuration={0} style={styles.wood} />
+      {!isWeakDevice && <Image accessible={false} source={require("../../assets/wood.jpg")} resizeMode="repeat" fadeDuration={0} style={styles.wood} />}
       {children}
     </View>
   );
