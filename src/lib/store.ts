@@ -4,6 +4,8 @@ import type { CalendarLink } from "./calendarPlan";
 import type { LunarEvent } from "./events";
 import type { Place, Weather } from "./weather";
 
+type Setting = "language" | "textSize" | "weakDeviceNotice";
+
 const database = openDatabaseSync("luca.db");
 database.execSync(`
   PRAGMA journal_mode = WAL;
@@ -14,6 +16,10 @@ database.execSync(`
   CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS weather (id INTEGER PRIMARY KEY CHECK (id = 1), place TEXT NOT NULL, weather TEXT);
 `);
+
+export function dataVersion(): number {
+  return database.getFirstSync<{ version: number }>("SELECT total_changes() AS version")?.version ?? 0;
+}
 
 export function listEvents(): LunarEvent[] {
   return database.getAllSync<{ data: string }>("SELECT data FROM events").map(({ data }) => JSON.parse(data));
@@ -90,11 +96,11 @@ export function replacePlace(current: Place, next: Place): void {
   database.runSync("UPDATE weather SET place = ?, weather = NULL WHERE place = ?", JSON.stringify(next), JSON.stringify(current));
 }
 
-export function getSetting(key: "language" | "textSize"): string | null {
+export function getSetting(key: Setting): string | null {
   return database.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value ?? null;
 }
 
-export function saveSetting(key: "language" | "textSize", value: string): void {
+export function saveSetting(key: Setting, value: string): void {
   database.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", key, value);
 }
 

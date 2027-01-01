@@ -12,7 +12,7 @@ import { names, t } from "../../i18n";
 import { monthAt, monthDays, monthIndex, MONTH_COUNT, parseIsoDate } from "../../lib/calendar";
 import { COLORS } from "../../lib/colors";
 import { reminderSources } from "../../lib/notifications";
-import { listNotes } from "../../lib/store";
+import { dataVersion, listNotes } from "../../lib/store";
 
 const PLAQUE_MARGIN = 10;
 const PLAQUE_BORDER = 1;
@@ -25,7 +25,7 @@ function lunarMonths(index: number): string {
   return [...new Set(labels)].join(", ");
 }
 
-const readMarks = () => ({ notes: listNotes(), sources: reminderSources() });
+const readMarks = () => ({ version: dataVersion(), notes: listNotes(), sources: reminderSources() });
 
 export default function CalendarScreen() {
   const { date, request } = useLocalSearchParams<{ date?: string; request?: string }>();
@@ -38,7 +38,7 @@ export default function CalendarScreen() {
   const [index, setIndex] = useState(todayIndex);
   const [selected, setSelected] = useState<ReturnType<typeof parseIsoDate>>(null);
   const [{ notes, sources }, setMarks] = useState(readMarks);
-  useFocusEffect(useCallback(() => setMarks(readMarks()), []));
+  useFocusEffect(useCallback(() => setMarks((marks) => (marks.version === dataVersion() ? marks : readMarks())), []));
   const [gridHeight, setGridHeight] = useState(0);
   const list = useRef<FlatList<number>>(null);
 
@@ -109,7 +109,7 @@ export default function CalendarScreen() {
               initialScrollIndex={index}
               initialNumToRender={1}
               maxToRenderPerBatch={2}
-              windowSize={5}
+              windowSize={3}
               getItemLayout={(_, item) => ({ length: pageWidth, offset: pageWidth * item, index: item })}
               onMomentumScrollEnd={(event) => setIndex(Math.round(event.nativeEvent.contentOffset.x / pageWidth))}
               renderItem={({ item }) => (
